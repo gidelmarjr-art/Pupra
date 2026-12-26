@@ -89,6 +89,50 @@ export function empilhar(escolhidos: readonly ComplementoId[]): { pecas: Peca[];
   return { pecas, topo: Math.max(...fundo, ...beira), calda: escolhidos.find((id) => !complemento(id).solta) };
 }
 
+/** Alturas do açaí, de 0 (fundo) a 1 (aro): onde fica a superfície depois de `n` complementos num copo que enche com `cheioCom`. */
+export function nivelDe(n: number, cheioCom: number) {
+  const piso = cheioCom <= 3 ? 0.4 : 0.3;
+  return Math.min(1, piso + ((1 - piso) * n) / cheioCom);
+}
+/** da superfície até o alto da foto, em larguras de copo */
+export const alturaDe = (nivel: number) => ALTURA - 0.05 - (ALTURA - 0.05 - ARO) * nivel;
+/** meia largura do copo por dentro, naquela altura */
+const meiaLargura = (nivel: number) => 0.345 + 0.12 * nivel;
+
+/* Nenhuma camada fica reta: [inclinação, onda, fase] de cada janela-<n>.webp. Igual a `meio` em ferramentas/pecas.mjs. */
+const ONDA = [[0.075, 0.022, 0.4], [-0.085, 0.026, 2.2], [0.04, 0.034, 4.1]] as const;
+
+export interface PecaDentro { chave: string; img: string; x: number; y: number; w: number; h: number; giro: number; /** de lado na curva do copo, a peça parece mais fina */ curva: number; vez: number }
+export interface Camada { id: ComplementoId; nivel: number; y: number; janela: number; pecas: PecaDentro[] }
+
+/**
+ * As camadas do meio: cada complemento cai sobre o açaí que já está no copo e se espalha junto à parede,
+ * e a próxima dose de açaí o cobre. Só fica de fora quem chega com o copo já cheio.
+ */
+export function rechear(escolhidos: readonly ComplementoId[], cheioCom: number): Camada[] {
+  return escolhidos.flatMap((id, i) => {
+    const nivel = nivelDe(i, cheioCom);
+    if (nivel >= 1) return [];
+    const { solta } = complemento(id), y = alturaDe(nivel) - 0.015, meia = meiaLargura(nivel);
+    const camada = { id, nivel, y, janela: (i % 3) + 1 };
+    const [inclina, onda, fase] = ONDA[i % 3]!;
+    if (!solta) return [{ ...camada, pecas: [] }];
+    const acaso = sorteio(`dentro-${id}`), fotos = solta.dentro ?? solta.razoes.map((_, k) => k + 1);
+    const w0 = solta.w * (solta.w < 0.2 ? 1 : 0.94), filas = solta.w < 0.14 ? 3 : solta.w < 0.2 ? 2 : 1;
+    const pecas: PecaDentro[] = [];
+    for (let f = 0; f < filas; f++) {
+      const n = Math.max(4, Math.round((meia * 2.75) / (w0 * 0.86)));
+      for (let k = 0; k < n; k++) {
+        const ang = ((k + 0.5 + (f % 2 ? 0.5 : 0) + (acaso() - 0.5) * 0.45) / n - 0.5) * 2.75; // em volta da parede, em radianos
+        const curva = Math.max(0.42, Math.cos(ang)), foto = fotos[Math.floor(acaso() * fotos.length)]!, w = w0 * (0.9 + acaso() * 0.2), h = w * solta.razoes[foto - 1]!;
+        const x = Math.sin(ang) * (meia - w * 0.3 * curva);
+        pecas.push({ chave: `d-${id}-${f}-${k}`, img: `p-${id}-${foto}`, x, y: y + inclina * x + onda * Math.sin(x * 7 + fase) + (f - (filas - 1) / 2) * w0 * 0.62 + (acaso() - 0.5) * 0.07, w, h, giro: (acaso() - 0.5) * Math.max(50, solta.giro * 2), curva, vez: pecas.length });
+      }
+    }
+    return [{ ...camada, pecas }];
+  });
+}
+
 export interface Montagem {
   tamanho: TamanhoId | null;
   base: BaseId | null;

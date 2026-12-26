@@ -35,7 +35,7 @@ export function Montador() {
   const porBase = (id: BaseId) => {
     if (!m.tamanho) return falta('tamanho', 'Escolha o tamanho primeiro, para a base ter onde cair.');
     setM({ ...m, base: id });
-    setAviso(`${bases[id].nome} no copo.`);
+    setAviso(m.base ? `Base trocada para ${bases[id].nome.toLowerCase()}.` : `${bases[id].nome} no fundo do copo. Cada complemento cai no meio e o açaí cobre. Se parar antes de encher, a gente completa com açaí.`);
   };
   const porRecheio = (id: RecheioId) => {
     if (!m.tamanho) return falta('tamanho', 'Escolha o tamanho do copo primeiro.');
@@ -55,7 +55,7 @@ export function Montador() {
     const lista = tem ? m.complementos.filter((x) => x !== id) : [...m.complementos, id];
     setM({ ...m, complementos: lista });
     const restam = tamanhos[m.tamanho].inclusos - lista.length;
-    setAviso(tem ? `${complemento(id).nome} saiu.` : restam > 0 ? `${complemento(id).nome} no copo. ${restam === 1 ? 'Falta 1 incluso' : `Faltam ${restam} inclusos`} no preço.` : restam === 0 ? `${complemento(id).nome} no copo. A partir daqui, cada um soma ${reais(precoExtra)}.` : `${complemento(id).nome} no copo, por mais ${reais(precoExtra)}.`);
+    setAviso(tem ? `${complemento(id).nome} saiu.` : restam > 0 ? `${complemento(id).nome} no copo. ${restam === 1 ? 'Falta 1 incluso' : `Faltam ${restam} inclusos`} no preço.` : restam === 0 ? `Copo cheio, com um pouco de tudo por cima. A partir daqui, cada um soma ${reais(precoExtra)}.` : `${complemento(id).nome} por cima, por mais ${reais(precoExtra)}.`);
   };
   const limpar = () => { setM(VAZIA); setAviso('Bancada limpa. Comece pelo tamanho.'); };
 
@@ -74,7 +74,7 @@ export function Montador() {
           </div>
           <div className="flex items-center justify-between gap-5">
             <button type="button" className="min-h-11 font-semibold underline underline-offset-4 disabled:no-underline disabled:opacity-60" disabled={!m.tamanho} onClick={limpar}>Recomeçar</button>
-            <a className="botao bg-acai text-white not-[[href]]:pointer-events-none not-[[href]]:bg-neve2 not-[[href]]:text-tinta/70" href={link} aria-disabled={!link} target="_blank" rel="noopener">Pedir no WhatsApp</a>
+            <a className="botao botao-1 not-[[href]]:pointer-events-none not-[[href]]:bg-neve2 not-[[href]]:text-tinta/70" href={link} aria-disabled={!link} target="_blank" rel="noopener">Pedir no WhatsApp</a>
           </div>
         </div>
       </section>

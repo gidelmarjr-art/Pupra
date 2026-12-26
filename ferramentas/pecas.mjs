@@ -47,7 +47,7 @@ const quatro = (n, k = 4) => Array.from({ length: k }, (_, i) => `p-${n}-${i + 1
 
 const BASES = {
   banana: [['#4a2338', '#a8718f', '#f3d9e4'], 0.17], morango: [['#4a0618', '#b0214f', '#ffb3c6'], 0.17],
-  zero: [['#0b0510', '#35173f', '#cdbbd6'], 0.17], cupuacu: [['#b9a27c', '#efe2c4', '#fffdf6'], 0.14],
+  zero: [['#0a0306', '#2b1019', '#cbb4bd'], 0.17], cupuacu: [['#b9a27c', '#efe2c4', '#fffdf6'], 0.14],
 };
 const CREMES = { avela: [['#2b1207', '#8a4a20', '#e2b184'], 0.7], morango: [['#5a0410', '#d0202f', '#ff9c98'], 0.7] };
 
@@ -102,16 +102,17 @@ async function caldas() {
   await Promise.all([gravar(x, 'fio-leite-condensado', 800), gravar(tingir(x, ['#1c0a04', '#5a2a12', '#d79a68'], 0.86), 'fio-avela', 800), gravar(tingir(x, ['#4a020c', '#b3101b', '#ff8f88'], 0.88), 'fio-calda-morango', 800)]);
 }
 
-/** Roxo vira açaí e verde-limão vira branco: ícones 3D e fotos entram na paleta. */
-async function sobrio(origem, nome, largura, foto = false) {
+/** Roxo vira açaí e verde-limão vira branco (nas fotos, creme, e só onde `banco` diz): ícones 3D e fotos entram na paleta. */
+async function sobrio(origem, nome, largura, foto = false, banco = () => false) {
   const p = await cru(sharp(origem).resize({ width: largura, withoutEnlargement: true })), { d } = p;
   for (let i = 0; i < d.length; i += 4) {
     const [r, g, b] = [d[i], d[i + 1], d[i + 2]], M = Math.max(r, g, b), m = Math.min(r, g, b), c = M - m;
     if (c < 8) continue;
-    const h = 60 * (M === r ? ((g - b) / c + 6) % 6 : M === g ? (b - r) / c + 2 : (r - g) / c + 4), forca = passo(8, foto ? 40 : 60, c);
+    const h = 60 * (M === r ? ((g - b) / c + 6) % 6 : M === g ? (b - r) / c + 2 : (r - g) / c + 4), forca = foto ? passo(5, 20, c) : passo(8, 60, c);
     const roxo = passo(222, 246, h) * (1 - passo(300, foto ? 312 : 326, h)) * forca, lima = passo(56, 64, h) * (1 - passo(105, 125, h)) * forca * (foto ? 0 : 1);
-    const l = luz(d, i), k = Math.max(roxo, lima);
-    const alvo = lima > roxo ? [0.95, 0.92, 0.93].map((q) => 255 * q * Math.min(1, 0.35 + l * 0.8)) : foto ? [l * 262, l * 244, l * 250] : [30 + l * 300, l * 75 + Math.max(0, l - 0.35) * 380, 10 + l * 190 + Math.max(0, l - 0.35) * 200];
+    const x = (i / 4) % p.W / p.W, y = ((i / 4 / p.W) | 0) / p.H, creme = foto && banco(x, y) ? passo(42, 48, h) * (1 - passo(80, 90, h)) * passo(0.34, 0.46, c / M) * passo(14, 34, c) : 0;
+    const l = luz(d, i), k = Math.max(roxo, lima, creme);
+    const alvo = lima > roxo ? [0.95, 0.92, 0.93].map((q) => 255 * q * Math.min(1, 0.35 + l * 0.8)) : creme > roxo ? [l * 330, l * 305, l * 292] : foto ? [l * 318 + 6, l * 122 + Math.max(0, l - 0.4) * 240, l * 190 + Math.max(0, l - 0.4) * 150] : [30 + l * 300, l * 75 + Math.max(0, l - 0.35) * 380, 10 + l * 190 + Math.max(0, l - 0.35) * 200];
     for (let q = 0; q < 3; q++) d[i + q] = Math.min(255, Math.round(d[i + q] * (1 - k) + alvo[q] * k));
   }
   await img(p).webp({ quality: foto ? 82 : 88, alphaQuality: 95 }).toFile(`${D}${nome}.webp`);
@@ -121,19 +122,37 @@ async function icones() {
   await Promise.all(nomes.filter(Boolean).map(async (n) => sobrio(await img(f[n]).png().toBuffer(), n, 400)));
 }
 
-/** Cena do convite: o céu do lado do texto fica mais fundo, para o branco ter contraste. A grama não muda. */
-async function cena() {
-  const p = await cru(sharp(`${S}cena.png`)), { d, W, H } = p, fundo = [2, 84, 184];
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const i = (y * W + x) * 4, ceu = 1 - passo(0, 42, d[i + 1] - d[i + 2]); // na grama o verde passa do azul
-    const k = ceu * 0.86 * (1 - passo(0.2, 0.6, x / W)); // o copo começa em 0,62
-    for (let q = 0; q < 3; q++) d[i + q] = Math.round(d[i + q] * (1 - k) + fundo[q] * k);
-  }
-  await img(p).webp({ quality: 84 }).toFile(`${D}foto-cena.webp`);
+/** Cena do convite: já foi fotografada na paleta, só muda de formato. */
+const cena = () => sharp(`${S}cena2.png`).webp({ quality: 86 }).toFile(`${D}foto-cena.webp`);
+
+/** Janelas irregulares por onde as camadas de dentro aparecem na parede do copo: transparente = açaí por cima da fruta. */
+async function janelas() {
+  const W = 600, H = 276; // 1 x 0,46 larguras de copo
+  const meio = (n, x) => [[0.075, 0.022, 0.4], [-0.085, 0.026, 2.2], [0.04, 0.034, 4.1]][n - 1].reduce((s, v, k, [t, a, f]) => (k ? s : t * x + a * Math.sin(x * 7 + f)), 0); // igual a ONDA em lib/copo.ts
+  const acaso = (x, y, s) => { const v = Math.sin(x * 127.1 + y * 311.7 + s * 74.7) * 43758.5453; return v - Math.floor(v); };
+  const ruido = (x, y, s) => { const i = Math.floor(x), j = Math.floor(y), u = passo(0, 1, x - i), v = passo(0, 1, y - j), m = (a, b, t) => a + (b - a) * t; return m(m(acaso(i, j, s), acaso(i + 1, j, s), u), m(acaso(i, j + 1, s), acaso(i + 1, j + 1, s), u), v); };
+  const varios = (x, y, s) => ruido(x, y, s) * 0.55 + ruido(x * 2.1, y * 2.1, s + 9) * 0.29 + ruido(x * 4.7, y * 4.7, s + 21) * 0.16;
+  await Promise.all([1, 2, 3].map(async (n) => {
+    const o = Buffer.alloc(W * H * 4), t = Buffer.alloc(W * H * 4);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const i = (y * W + x) * 4, dy = (y - H / 2) / W - meio(n, x / W - 0.5), cima = dy < 0;
+      const vao = 0.052 + 0.1 * varios(x / 74, cima ? 3 : 40, n * 13); // meia altura da janela, diferente em cima e embaixo
+      const lingua = passo(0.66, 0.7, varios(x / 52, y / 30, n * 31)); // açaí espalhado por cima das peças
+      const fecha = Math.max(passo(-0.004, 0.006, Math.abs(dy) - vao), lingua);
+      o[i] = o[i + 1] = o[i + 2] = 255; o[i + 3] = Math.round(255 * (1 - fecha));
+      t[i] = 34; t[i + 1] = 6; t[i + 2] = 20; t[i + 3] = 255 - o[i + 3];
+    }
+    const p = { d: o, W, H };
+    await img(p).webp({ quality: 80, alphaQuality: 90 }).toFile(`${D}janela-${n}.webp`);
+    // a sombra que o açaí faz sobre as peças: a mesma borda, desfocada
+    const s = await cru(img({ d: t, W, H }).blur(6));
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = (y * W + x) * 4; s.d[i] = 34; s.d[i + 1] = 6; s.d[i + 2] = 20; s.d[i + 3] = Math.round((0.05 + 0.5 * s.d[i + 3] / 255) * 255 * (1 - passo(0.13, 0.185, Math.abs((y - H / 2) / W - meio(n, x / W - 0.5))))); }
+    await img(s).webp({ quality: 70, alphaQuality: 80 }).toFile(`${D}sombra-${n}.webp`);
+  }));
 }
 
 await Promise.all([
-  cena(), icones(), ...[['loja', 1400], ['maos', 900], ['batida', 900]].map(([n, w]) => sobrio(`${S}${n}.png`, `foto-${n}`, w, true)),
+  janelas(), cena(), icones(), ...[['loja', 1400], ['maos', 900], ['batida', 900]].map(([n, w]) => sobrio(`${S}${n}.png`, `foto-${n}`, w, true, n === 'loja' ? (x, y) => y > 0.575 && x > 0.165 && x < 0.73 && (x > 0.21 || y > 0.66) : undefined)),
   sharp(`${S}marmore.png`).extract({ left: 100, top: 420, width: 800, height: 120 }).resize(600, 60, { fit: 'fill' }).webp({ quality: 80 }).toFile(`${D}foto-superficie.webp`),
   folha('pec1', 4, 3, [...quatro('morango'), ...quatro('banana'), ...quatro('kiwi')], 300),
   folha('pec2', 4, 3, [...quatro('manga'), ...quatro('uva'), ...quatro('mirtilo')], 260),

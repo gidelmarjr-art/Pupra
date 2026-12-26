@@ -33,7 +33,7 @@ export const bases = {
   tradicional: { nome: 'Tradicional', frase: 'Açaí com guaraná', preco: 0, cor: '#4a1029' },
   banana: { nome: 'Com banana', frase: 'Batido com a fruta', preco: 0, cor: '#a8718f' },
   morango: { nome: 'Com morango', frase: 'Batido com a fruta', preco: 0, cor: '#b0214f' },
-  zero: { nome: 'Zero açúcar', frase: 'Só a polpa', preco: 3, cor: '#35173f' },
+  zero: { nome: 'Zero açúcar', frase: 'Só a polpa', preco: 3, cor: '#2b1019' },
   cupuacu: { nome: 'Cupuaçu', frase: 'Creme da fruta', preco: 4, cor: '#efe2c4' },
 } as const;
 export type BaseId = keyof typeof bases;
@@ -71,15 +71,17 @@ export interface Complemento {
     giro: number;
     /** altura / largura de p-<id>-1.webp, -2, -3... */
     razoes: readonly number[];
+    /** quais dessas fotos servem para o meio do copo, com o corte virado para a parede; sem isto, todas */
+    dentro?: readonly number[];
   };
 }
 /* Fotos: p-<id>-<n>.webp são as peças que caem no copo; icone-<id>.webp é o ícone. */
 export const complementos = {
-  banana: { nome: 'Banana', grupo: 'fruta', solta: { n: 4, w: 0.23, afunda: 0.24, giro: 26, razoes: [1, 1.039, 1.151] } },
+  banana: { nome: 'Banana', grupo: 'fruta', solta: { n: 4, w: 0.23, afunda: 0.24, giro: 26, razoes: [1, 1.039, 1.151], dentro: [1, 1, 3] } },
   manga: { nome: 'Manga', grupo: 'fruta', solta: { n: 6, w: 0.17, afunda: 0.26, giro: 32, razoes: [1.033, 0.941, 0.977, 1.07] } },
-  kiwi: { nome: 'Kiwi', grupo: 'fruta', solta: { n: 4, w: 0.24, afunda: 0.24, giro: 24, razoes: [1.015, 1.232, 1.285, 0.794] } },
+  kiwi: { nome: 'Kiwi', grupo: 'fruta', solta: { n: 4, w: 0.24, afunda: 0.24, giro: 24, razoes: [1.015, 1.232, 1.285, 0.794], dentro: [1, 1, 2] } },
   uva: { nome: 'Uva verde', grupo: 'fruta', solta: { n: 6, w: 0.165, afunda: 0.26, giro: 40, razoes: [0.963, 1.102, 1.026, 0.986] } },
-  morango: { nome: 'Morango', grupo: 'fruta', solta: { n: 4, w: 0.24, afunda: 0.24, giro: 34, razoes: [1.186, 1.132, 1.322, 0.975] } },
+  morango: { nome: 'Morango', grupo: 'fruta', solta: { n: 4, w: 0.24, afunda: 0.24, giro: 34, razoes: [1.186, 1.132, 1.322, 0.975], dentro: [4, 4, 3] } },
   mirtilo: { nome: 'Mirtilo', grupo: 'fruta', solta: { n: 9, w: 0.115, afunda: 0.28, giro: 60, razoes: [0.985, 1.037, 0.749, 0.995] } },
   castanha: { nome: 'Castanha', grupo: 'crocante', solta: { n: 7, w: 0.15, afunda: 0.26, giro: 50, razoes: [0.765, 1.433, 0.724, 0.842] } },
   granola: { nome: 'Granola', grupo: 'crocante', solta: { n: 10, w: 0.125, afunda: 0.3, giro: 80, razoes: [0.923, 1.037, 1.009, 1.052] } },
@@ -122,6 +124,14 @@ export const caminho: readonly { nome: string; texto: string; foto: string; alt:
   { nome: 'Frutas', texto: 'Morango, banana, manga e kiwi chegam toda manhã e são cortados aqui, antes de a loja abrir.', foto: 'frutas-corte', alt: 'Morango, banana, kiwi, manga e mirtilo cortados sobre uma tábua branca' },
   { nome: 'Entrega', texto: 'O copo sai fechado, em bolsa térmica. A gente só bate o seu quando o entregador já está na porta.', foto: 'entrega', alt: 'Dois copos de açaí com tampa ao lado de uma bolsa térmica aberta' },
 ];
+
+/* Também de amostra: confirme área de entrega, retirada e pagamento com a loja. Fotos: foto-<id>.webp. */
+export const jeitos = [
+  { id: 'pedir-loja', nome: 'Na loja', texto: 'Peça no balcão, veja o copo ser montado na sua frente e tome aqui mesmo, nos banquinhos.', acao: 'Ver no mapa', mensagem: '', alt: 'Copo de açaí em camadas sobre o balcão da loja, com banquinhos ao fundo' },
+  { id: 'pedir-retirada', nome: 'Retirada', texto: 'Mande o pedido pelo WhatsApp e passe para buscar. A gente só bate quando você avisa que está chegando.', acao: 'Pedir e buscar', mensagem: 'Oi, Pupra! Quero pedir para retirar na loja:', alt: 'Dois copos de açaí com tampa ao lado de uma sacola de papel' },
+  { id: 'pedir-entrega', nome: 'Entrega', texto: 'Levamos no bairro e na vizinhança, em bolsa térmica. A taxa e o tempo saem na conversa, antes de você confirmar.', acao: 'Pedir em casa', mensagem: 'Oi, Pupra! Quero pedir para entrega. Meu endereço é:', alt: 'Moto de entrega com dois copos de açaí na caixa térmica aberta' },
+] as const;
+export const pagamento = 'Aceitamos Pix, cartão e dinheiro nos três.';
 
 export interface Avaliacao {
   nome: string;

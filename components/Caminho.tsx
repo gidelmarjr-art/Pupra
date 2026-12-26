@@ -17,7 +17,7 @@ export function Caminho() {
               <li key={c.nome}>
                 <h3>
                   <button type="button" aria-expanded={ativa} aria-controls={`etapa-${i}`} onClick={() => setAberta(i)}
-                    className={`w-full py-2.5 text-left font-black uppercase transition-opacity duration-200 [font-stretch:inherit] ${ativa ? '' : 'opacity-55 hover:opacity-100'}`}>{c.nome}</button>
+                    className={`w-full py-2.5 text-left font-black uppercase transition-opacity duration-200 [font-stretch:inherit] ${ativa ? 'text-acai' : 'opacity-55 hover:opacity-100'}`}>{c.nome}</button>
                 </h3>
                 <div id={`etapa-${i}`} inert={!ativa} className={`grid transition-[grid-template-rows,opacity] duration-300 ease-saida motion-reduce:transition-none ${ativa ? 'grid-rows-[1fr]' : 'grid-rows-[0fr] opacity-0'}`}>
                   <p className="max-w-104 overflow-hidden text-lead"><span className="block pb-5">{c.texto}</span></p>

@@ -29,16 +29,16 @@ export function Monte() {
         <div className="relative z-10">
           <h2 id="t-monte">Monte<br />o seu</h2>
           <p className="mt-5 max-w-88 text-lead max-md:mt-3 max-md:text-base">Quatro tamanhos, cinco bases e {complementoIds.length} complementos. O copo cresce na tela e o preço acompanha.</p>
-          <Link href="/monte" className="botao mt-7 bg-acai text-white max-md:hidden">Abrir o montador</Link>
+          <Link href="/monte" className="botao botao-1 mt-7 max-md:hidden">Abrir o montador</Link>
         </div>
         <Copo montagem={atual.m} folga={0.5} claro className="relative -mx-[12vw] mb-[3svh] h-[84svh] self-end max-md:absolute max-md:inset-x-0 max-md:mx-0 max-md:bottom-36 max-md:h-[50svh]" />
         <div className="relative z-10 text-right max-md:absolute max-md:inset-x-margem max-md:bottom-6 max-md:text-left">
           <ol className="space-y-1 font-titulo text-[clamp(1.25rem,1.9vw,2rem)] leading-tight font-black uppercase max-md:hidden">
-            {CENAS.map((c, i) => <li key={c.nome} className={`transition-[opacity,transform] duration-300 ease-saida ${i <= cena ? 'opacity-100' : 'translate-x-4 opacity-25'} ${i === cena ? 'text-acai' : ''}`}>{c.nome}</li>)}
+            {CENAS.map((c, i) => <li key={c.nome} className={`transition-[opacity,transform] duration-300 ease-saida ${i <= cena ? 'opacity-100' : 'translate-x-4 opacity-45'} ${i === cena ? 'text-acai' : ''}`}>{c.nome}</li>)}
           </ol>
           <div className="mt-6 max-md:mt-0 max-md:flex max-md:items-center max-md:justify-between">
             <p className="font-titulo text-[clamp(2.5rem,5vw,5rem)] leading-none font-black tabular-nums"><motion.span key={precoDe(atual.m)} className="block" initial={{ transform: 'translateY(-20%)' }} animate={{ transform: 'translateY(0%)' }} transition={{ type: 'spring', duration: 0.4, bounce: 0.5 }}>{reais(precoDe(atual.m))}</motion.span></p>
-            <Link href="/monte" className="botao bg-acai text-white md:hidden">Montar</Link>
+            <Link href="/monte" className="botao botao-1 md:hidden">Montar</Link>
           </div>
         </div>
       </div>

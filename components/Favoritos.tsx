@@ -41,7 +41,7 @@ export function Favoritos() {
   const arrastou = useRef(false);
 
   return (
-    <section id="favoritos" aria-labelledby="t-favoritos" className="foco-claro relative flex min-h-[max(100svh,680px)] flex-col overflow-x-clip bg-tinta pt-20 pb-10 text-white max-md:pt-22">
+    <section id="favoritos" aria-labelledby="t-favoritos" data-fundo="escuro" className="escuro relative flex min-h-[max(100svh,770px)] flex-col overflow-x-clip bg-tinta pt-27 pb-10 text-white max-md:pt-25">
       <h2 id="t-favoritos" className="relative z-20 mx-auto px-margem text-center text-[clamp(1.75rem,1.3rem+1.8vw,3rem)]">Os favoritos da casa</h2>
 
       <motion.div
@@ -69,8 +69,8 @@ export function Favoritos() {
             <p className="mx-auto mt-2 max-w-96 text-balance max-md:min-h-[3em]">{atual.frase} Copo de 500 ml.</p>
           </motion.div>
           <div className="mt-5 flex flex-wrap justify-center gap-3">
-            <a href={linkFavorito(atual)} target="_blank" rel="noopener" className="botao bg-white text-tinta">Pedir o {atual.nome}</a>
-            <Link href="/monte" className="botao bg-tinta2 text-white">Monte o seu</Link>
+            <a href={linkFavorito(atual)} target="_blank" rel="noopener" className="botao botao-1">Pedir o {atual.nome}</a>
+            <Link href="/monte" className="botao botao-2">Monte o seu</Link>
           </div>
         </div>
         <Seta lado="próximo" aoClicar={() => ir(alvo + 1)} />

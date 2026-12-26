@@ -46,7 +46,7 @@ await Promise.all([
   folha('ico4', 2, 2, ['leite-condensado', 'avela', 'cupuacu', 'morango-meio'].map((n) => `icone-${n}`), 400),
   folha('fav1', 3, 1, ['fav-raiz', 'fav-ninho', 'fav-tropico'], 700),
   folha('fav2', 3, 1, ['fav-pecado', 'fav-arraia', 'fav-geleira'], 700),
-  ...[['frutas', 1536], ['cesto', 900], ['colheita', 1200], ['polpa', 1200], ['frutas-corte', 1200], ['entrega', 1200]].map(([n, w]) =>
+  ...[['frutas', 1536], ['cesto', 900], ['colheita', 1200], ['polpa', 1200], ['frutas-corte', 1200], ['entrega', 1200], ['pedir-loja', 1000], ['pedir-retirada', 1000], ['pedir-entrega', 1000]].map(([n, w]) =>
     sharp(`${S}${n}.png`).resize({ width: w, withoutEnlargement: true }).webp({ quality: 82 }).toFile(`${D}foto-${n}.webp`)),
 ]);
 console.log(JSON.stringify(medidas));

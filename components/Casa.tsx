@@ -4,19 +4,19 @@ import { Entra } from './Movimento';
 import { Horarios, Situacao } from './Situacao';
 
 const FOTOS = [
-  { src: 'maos', alt: 'Mãos com luvas roxas colocando morango sobre um copo de açaí', w: 900, h: 1125 },
+  { src: 'maos', alt: 'Mãos com luvas cor de açaí colocando morango sobre um copo de açaí', w: 900, h: 1125 },
   { src: 'cesto', alt: 'Cesto de palha cheio de açaí recém-colhido à beira do rio', w: 900, h: 1125 },
   { src: 'batida', alt: 'Açaí grosso caindo do liquidificador para o copo', w: 900, h: 1125 },
 ] as const;
 const FATOS = [
   { icone: 'liquidificador', t: 'Batido na hora', d: 'O liquidificador só liga depois que o seu pedido chega.' },
   { icone: 'gelo', t: 'Chega gelado', d: 'O copo viaja em embalagem térmica, direto da loja.' },
-  { icone: 'moto', t: 'Vai até você', d: 'Entrega no bairro, retirada no balcão ou banquinho na loja.' },
+  { icone: 'copo', t: 'Tudo à vista', d: 'As frutas ficam no balcão. Você aponta, a gente põe no copo.' },
 ] as const;
 
 export function Casa() {
   return (
-    <section id="casa" aria-labelledby="t-casa" className="foco-claro overflow-hidden bg-tinta pt-secao pb-secao text-white">
+    <section id="casa" aria-labelledby="t-casa" data-fundo="escuro" className="escuro overflow-hidden bg-tinta pt-secao pb-secao text-white">
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6 px-margem">
         <Entra><h2 id="t-casa">Grosso<br />de verdade</h2></Entra>
         <Entra atraso={0.07} className="max-w-md"><p className="text-lead">A Pupra é uma açaiteria de balcão aberto. Você vê a polpa sair do congelador, o liquidificador trabalhar e o copo ser montado na sua frente.</p></Entra>
@@ -44,10 +44,10 @@ export function Casa() {
           <img src="/img/foto-loja.webp" alt="Balcão da açaiteria ao anoitecer, com azulejos escuros e banquinhos altos" width={1400} height={933} loading="lazy" className="size-full min-h-72 object-cover" />
           <div className="flex flex-col p-[clamp(24px,3.4vw,52px)]">
             <h3 className="text-[clamp(1.75rem,2.6vw,2.75rem)]">Venha tomar aqui</h3>
-            <div className="mt-4"><Situacao claro /></div>
+            <div className="mt-4"><Situacao /></div>
             <address className="mt-2 text-lead not-italic">{contato.endereco.map((l) => <span key={l} className="block">{l}</span>)}</address>
             <div className="mt-6"><Horarios /></div>
-            <a href={linkMapa} target="_blank" rel="noopener" className="botao mt-8 self-start bg-white text-tinta">Ver no mapa</a>
+            <a href={linkMapa} target="_blank" rel="noopener" className="botao botao-1 mt-8 self-start">Ver no mapa</a>
           </div>
         </div>
       </Entra>

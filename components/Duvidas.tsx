@@ -12,7 +12,7 @@ export function Duvidas() {
             <img src="/img/3d-conversa.webp" alt="" loading="lazy" width={247} height={244} className="flutua size-28 object-contain" />
             <div><p className="max-w-60">Faltou alguma resposta? Mande uma mensagem.</p></div>
           </div>
-          <a href={linkWhatsApp('Oi, Pupra! Tenho uma dúvida:')} target="_blank" rel="noopener" className="botao mt-7 bg-acai text-white">Perguntar no WhatsApp</a>
+          <a href={linkWhatsApp('Oi, Pupra! Tenho uma dúvida:')} target="_blank" rel="noopener" className="botao botao-1 mt-7">Perguntar no WhatsApp</a>
         </Entra>
       </div>
       <Entra atraso={0.07}>

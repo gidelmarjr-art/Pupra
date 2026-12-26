@@ -10,7 +10,7 @@ export function Avaliacoes() {
     <section id="avaliacoes" aria-labelledby="t-avaliacoes" className="overflow-hidden bg-neve pt-secao pb-[clamp(56px,7vw,104px)]">
       <div className="flex flex-wrap items-end justify-between gap-8 px-margem">
         <Entra><h2 id="t-avaliacoes">Quem já provou</h2></Entra>
-        <Entra atraso={0.07}><a href={linkWhatsApp('Oi, Pupra! Quero deixar a minha avaliação:')} target="_blank" rel="noopener" className="botao bg-acai text-white">Deixar a minha</a></Entra>
+        <Entra atraso={0.07}><a href={linkWhatsApp('Oi, Pupra! Quero deixar a minha avaliação:')} target="_blank" rel="noopener" className="botao botao-1">Deixar a minha</a></Entra>
       </div>
       <ul className="sr-only">{avaliacoes.map((a, i) => <li key={i}>{a.nome}, {a.contexto}: {a.texto}</li>)}</ul>
       <div className={`esteiras mt-12 ${parada ? 'parada' : ''}`} aria-hidden="true">
