@@ -6,7 +6,6 @@ import { useReduz } from '@/lib/reduz';
 import { reais } from '@/lib/copo';
 import { favoritos, type Favorito } from '@/lib/dados';
 import { linkFavorito } from '@/lib/loja';
-import { Escorre } from './Escorre';
 
 const N = favoritos.length;
 const SAIDA = [0.23, 1, 0.32, 1] as const;
@@ -14,7 +13,7 @@ const mod = (v: number) => ((v % N) + N) % N;
 /** Distância com sinal até o centro, dando a volta pelo lado mais curto. */
 const volta = (v: number) => mod(v + N / 2) - N / 2;
 
-/** Carrossel em arco: o copo do centro solta os seus ingredientes e a seção troca de cor com ele. */
+/** Carrossel em arco: o copo do centro solta os seus ingredientes. */
 export function Favoritos() {
   const [alvo, setAlvo] = useState(0); // cresce sem limite; o índice é alvo mod N
   const pos = useMotionValue(0);
@@ -24,7 +23,6 @@ export function Favoritos() {
   const reduz = useReduz();
   const indice = mod(alvo);
   const atual = favoritos[indice]!;
-  const escuro = atual.texto === 'escuro';
 
   useEffect(() => {
     const el = arco.current;
@@ -43,7 +41,7 @@ export function Favoritos() {
   const arrastou = useRef(false);
 
   return (
-    <section id="favoritos" aria-labelledby="t-favoritos" className={`relative z-10 motion-safe:-mt-[35svh] flex min-h-[max(100svh,680px)] flex-col pt-20 pb-8 transition-colors duration-400 max-md:pt-22 ${escuro ? 'text-tinta' : 'foco-claro text-white'}`} style={{ backgroundColor: atual.fundo }}>
+    <section id="favoritos" aria-labelledby="t-favoritos" className="foco-claro relative flex min-h-[max(100svh,680px)] flex-col overflow-x-clip bg-tinta pt-20 pb-10 text-white max-md:pt-22">
       <h2 id="t-favoritos" className="relative z-20 mx-auto px-margem text-center text-[clamp(1.75rem,1.3rem+1.8vw,3rem)]">Os favoritos da casa</h2>
 
       <motion.div
@@ -71,13 +69,12 @@ export function Favoritos() {
             <p className="mx-auto mt-2 max-w-96 text-balance max-md:min-h-[3em]">{atual.frase} Copo de 500 ml.</p>
           </motion.div>
           <div className="mt-5 flex flex-wrap justify-center gap-3">
-            <a href={linkFavorito(atual)} target="_blank" rel="noopener" className={`botao ${escuro ? 'bg-white' : 'bg-lima text-tinta'}`}>Pedir o {atual.nome}</a>
-            <Link href="/monte" className={`botao ${escuro ? 'bg-tinta text-white' : 'bg-white text-tinta'}`} style={{ '--lado': escuro ? 'rgb(22 6 43 / .45)' : undefined } as React.CSSProperties}>Monte o seu</Link>
+            <a href={linkFavorito(atual)} target="_blank" rel="noopener" className="botao bg-white text-tinta">Pedir o {atual.nome}</a>
+            <Link href="/monte" className="botao bg-tinta2 text-white">Monte o seu</Link>
           </div>
         </div>
         <Seta lado="próximo" aoClicar={() => ir(alvo + 1)} />
       </div>
-      <Escorre cor={atual.fundo} className="top-[calc(100%-1px)]" />
     </section>
   );
 }
@@ -118,7 +115,7 @@ function Item({ f, i, pos, passo, visto, ativo, aoClicar }: { f: Favorito; i: nu
   return (
     <motion.div className="absolute bottom-[3%] left-1/2 w-[min(19vw,30svh)] origin-bottom max-md:w-[min(46vw,24svh)]" style={{ transform, zIndex, visibility }} onClick={aoClicar}>
       <motion.div className="relative origin-bottom" initial={{ opacity: 0, transform: 'translateY(30%) scale(0.7)' }} animate={visto ? { opacity: 1, transform: 'translateY(0%) scale(1)' } : {}} transition={{ type: 'spring', duration: 0.8, bounce: 0.25, delay: Math.abs(volta(i)) * 0.08 }}>
-        <div className="absolute inset-x-[4%] -bottom-[2%] h-[7%] rounded-[50%] bg-tinta/40 blur-md" />
+        <div className="absolute inset-x-[4%] -bottom-[2%] h-[7%] rounded-[50%] bg-black/60 blur-md" />
         <AnimatePresence>
           {ativo && visto && f.icones.map((ic, k) => {
             const [x, y, w] = SALTOS[k]!;

@@ -7,10 +7,10 @@ import { Entra } from './Movimento';
 export function Avaliacoes() {
   const [parada, setParada] = useState(false);
   return (
-    <section id="avaliacoes" aria-labelledby="t-avaliacoes" className="overflow-hidden bg-lima pt-secao pb-[clamp(56px,7vw,104px)]">
+    <section id="avaliacoes" aria-labelledby="t-avaliacoes" className="overflow-hidden bg-neve pt-secao pb-[clamp(56px,7vw,104px)]">
       <div className="flex flex-wrap items-end justify-between gap-8 px-margem">
         <Entra><h2 id="t-avaliacoes">Quem já provou</h2></Entra>
-        <Entra atraso={0.07}><a href={linkWhatsApp('Oi, Pupra! Quero deixar a minha avaliação:')} target="_blank" rel="noopener" className="botao bg-white">Deixar a minha</a></Entra>
+        <Entra atraso={0.07}><a href={linkWhatsApp('Oi, Pupra! Quero deixar a minha avaliação:')} target="_blank" rel="noopener" className="botao bg-acai text-white">Deixar a minha</a></Entra>
       </div>
       <ul className="sr-only">{avaliacoes.map((a, i) => <li key={i}>{a.nome}, {a.contexto}: {a.texto}</li>)}</ul>
       <div className={`esteiras mt-12 ${parada ? 'parada' : ''}`} aria-hidden="true">
@@ -22,7 +22,7 @@ export function Avaliacoes() {
                   <img src={`/img/icone-${a.icone}.webp`} alt="" className="size-20 shrink-0 object-contain" />
                   <div>
                     <p><strong className="font-bold">{a.nome}</strong>, {a.contexto.toLowerCase()}</p>
-                    {a.nota && <p className="text-roxo">{'★'.repeat(a.nota)}</p>}
+                    {a.nota && <p className="text-acai">{'★'.repeat(a.nota)}</p>}
                     <p className="mt-1.5">{a.texto}</p>
                   </div>
                 </div>

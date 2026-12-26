@@ -14,13 +14,13 @@ export const metadata: Metadata = {
   openGraph: { type: 'website', locale: 'pt_BR', siteName: 'Pupra', images: [{ url: '/img/compartilhar.jpg', width: 1200, height: 630 }] },
   icons: { icon: '/img/3d-copo.webp' },
 };
-export const viewport: Viewport = { themeColor: '#7317f0' };
+export const viewport: Viewport = { themeColor: '#ffffff' };
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="pt-BR" className={`${titulo.variable} ${corpo.variable}`} data-scroll-behavior="smooth">
       <body>
-        <a href="#conteudo" className="fixed top-3 left-3 z-60 -translate-y-24 rounded-full bg-lima px-5 py-3 font-semibold focus:translate-y-0">Pular para o conteúdo</a>
+        <a href="#conteudo" className="fixed top-3 left-3 z-60 -translate-y-24 rounded-full bg-acai text-white px-5 py-3 font-semibold focus:translate-y-0">Pular para o conteúdo</a>
         <Movimento>{children}</Movimento>
       </body>
     </html>

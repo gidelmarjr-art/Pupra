@@ -1,4 +1,4 @@
-// Recorta as folhas geradas (fontes-img/) nas peças usadas pelo site (public/img/).
+// Recorta os ícones, os favoritos e as fotos de fontes-img/ para public/img/. O copo, as peças soltas e os ícones 3D saem de pecas.mjs.
 import sharp from 'sharp';
 const S = 'fontes-img/', D = 'public/img/';
 const medidas = {};
@@ -41,21 +41,12 @@ async function folha(arq, cols, lins, nomes, largura, corte = 24, destino = D) {
 }
 
 await Promise.all([
-  folha('cam1', 1, 3, ['morango', 'banana', 'mirtilo'], 760),
-  folha('cam2', 1, 3, ['kiwi', 'manga', 'uva'], 760),
-  folha('cam3', 1, 3, ['granola', 'pacoca', 'castanha'], 760),
-  folha('cam4', 1, 3, ['coco', 'granulado', 'leite-em-po'], 760),
-  folha('cam5', 1, 3, ['leite-condensado', 'avela', 'calda-morango'], 760),
-  folha('cam6', 1, 3, ['fio-leite-condensado', 'fio-avela', 'fio-calda-morango'], 760),
   folha('ico1', 3, 3, ['morango', 'banana', 'kiwi', 'granola', 'pacoca', 'castanha', 'coco-fruta', '', 'uva'].map((n) => n && `icone-${n}`), 400),
   folha('ico2', 3, 3, ['mirtilo', 'manga', 'acai', '', 'leite-em-po', 'granulado', 'coco', 'calda-morango', 'canudo'].map((n) => n && `icone-${n}`), 400),
   folha('ico4', 2, 2, ['leite-condensado', 'avela', 'cupuacu', 'morango-meio'].map((n) => `icone-${n}`), 400),
-  folha('ico3', 3, 3, ['coracao', 'moto', 'gelo', 'relogio', 'local', 'liquidificador', 'estrela', 'conversa', 'copo'].map((n) => `3d-${n}`), 400),
   folha('fav1', 3, 1, ['fav-raiz', 'fav-ninho', 'fav-tropico'], 700),
   folha('fav2', 3, 1, ['fav-pecado', 'fav-arraia', 'fav-geleira'], 700),
-  folha('heroi2', 1, 1, ['heroi'], 1000),
-  folha('copos', 2, 1, ['copo-vazio', 'copo-cheio'], 760, 6, S),
-  ...[['textura', 1536], ['frutas', 1536], ['loja', 1400], ['maos', 900], ['cesto', 900], ['batida', 900]].map(([n, w]) =>
+  ...[['frutas', 1536], ['cesto', 900]].map(([n, w]) =>
     sharp(`${S}${n}.png`).resize({ width: w, withoutEnlargement: true }).webp({ quality: 82 }).toFile(`${D}foto-${n}.webp`)),
 ]);
 console.log(JSON.stringify(medidas));

@@ -33,15 +33,15 @@ export function Casa() {
       <ul className="mt-24 grid grid-cols-3 gap-margem px-margem max-md:mt-14 max-md:grid-cols-1 max-md:gap-8">
         {FATOS.map((f, i) => (
           <li key={f.icone}><Entra atraso={i * 0.08} className="flex items-center gap-5">
-            <img src={`/img/3d-${f.icone}.webp`} alt="" loading="lazy" className="flutua h-[clamp(96px,10vw,150px)] w-[clamp(84px,9vw,136px)] shrink-0 object-contain brightness-115" style={{ '--d': `${-i}s` } as React.CSSProperties} />
+            <img src={`/img/3d-${f.icone}.webp`} alt="" loading="lazy" className="flutua h-[clamp(96px,10vw,150px)] w-[clamp(84px,9vw,136px)] shrink-0 object-contain" style={{ '--d': `${-i}s` } as React.CSSProperties} />
             <div><h3>{f.t}</h3><p className="mt-2 max-w-64">{f.d}</p></div>
           </Entra></li>
         ))}
       </ul>
 
       <Entra className="mt-24 px-margem max-md:mt-14">
-        <div id="visite" className="grid scroll-mt-24 grid-cols-[7fr_5fr] overflow-hidden rounded-painel bg-roxo max-md:grid-cols-1">
-          <img src="/img/foto-loja.webp" alt="Balcão da açaiteria ao anoitecer, com azulejos roxos e banquinhos verde-limão" width={1400} height={933} loading="lazy" className="size-full min-h-72 object-cover" />
+        <div id="visite" className="grid scroll-mt-24 grid-cols-[7fr_5fr] overflow-hidden rounded-painel bg-tinta2 max-md:grid-cols-1">
+          <img src="/img/foto-loja.webp" alt="Balcão da açaiteria ao anoitecer, com azulejos escuros e banquinhos altos" width={1400} height={933} loading="lazy" className="size-full min-h-72 object-cover" />
           <div className="flex flex-col p-[clamp(24px,3.4vw,52px)]">
             <h3 className="text-[clamp(1.75rem,2.6vw,2.75rem)]">Venha tomar aqui</h3>
             <div className="mt-4"><Situacao claro /></div>

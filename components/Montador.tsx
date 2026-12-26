@@ -61,12 +61,12 @@ export function Montador() {
 
   return (
     <main id="conteudo" className="grid grid-cols-2 bg-white max-md:block">
-      <section aria-label="Seu açaí" className="foco-claro sticky top-0 z-10 h-svh overflow-hidden bg-roxo text-white max-md:h-[52svh]">
-        <p aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[13%] text-center font-titulo leading-none font-black text-roxo2 max-md:top-[12%]" style={{ fontSize: 'min(21vw, 34svh)' }}>
+      <section aria-label="Seu açaí" className="sticky top-0 z-10 h-svh overflow-hidden bg-neve max-md:h-[52svh]">
+        <p aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[13%] text-center font-titulo leading-none font-black text-neve2 max-md:top-[12%]" style={{ fontSize: 'min(21vw, 34svh)' }}>
           <motion.span key={m.tamanho ?? 0} className="block" initial={{ opacity: 0, transform: 'translateY(14%)' }} animate={{ opacity: 1, transform: 'translateY(0%)' }} transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}>{t ? (m.tamanho === 1000 ? '1 L' : t.rotulo) : ''}</motion.span>
         </p>
         {!m.tamanho && <p className="absolute inset-x-margem top-1/2 -translate-y-2/3 text-center font-titulo text-[clamp(2.25rem,1.2rem+4vw,5rem)] leading-[.92] font-black text-balance uppercase">Tudo começa pelo copo</p>}
-        <Copo montagem={m} className="absolute inset-x-0 top-20 bottom-36 max-lg:bottom-44 max-md:top-3 max-md:bottom-27" />
+        <Copo montagem={m} claro className="absolute inset-x-0 top-20 bottom-36 max-lg:bottom-44 max-md:top-3 max-md:bottom-27" />
         <div className="absolute inset-x-margem bottom-8 z-10 flex items-end justify-between gap-4 max-lg:flex-col max-lg:items-stretch max-lg:gap-3 max-md:bottom-4 max-md:gap-1.5">
           <div className="max-md:flex max-md:items-baseline max-md:justify-between">
             <p className="font-titulo text-[clamp(2.25rem,1.4rem+2.8vw,4.25rem)] leading-none font-black tabular-nums"><motion.span key={total} className="block" initial={{ transform: 'translateY(-18%)' }} animate={{ transform: 'translateY(0%)' }} transition={{ type: 'spring', duration: 0.35, bounce: 0.5 }}>{reais(total)}</motion.span></p>
@@ -74,7 +74,7 @@ export function Montador() {
           </div>
           <div className="flex items-center justify-between gap-5">
             <button type="button" className="min-h-11 font-semibold underline underline-offset-4 disabled:no-underline disabled:opacity-60" disabled={!m.tamanho} onClick={limpar}>Recomeçar</button>
-            <a className="botao bg-lima text-tinta not-[[href]]:pointer-events-none not-[[href]]:bg-roxo2 not-[[href]]:text-white/80 not-[[href]]:shadow-none" href={link} aria-disabled={!link} target="_blank" rel="noopener">Pedir no WhatsApp</a>
+            <a className="botao bg-acai text-white not-[[href]]:pointer-events-none not-[[href]]:bg-neve2 not-[[href]]:text-tinta/70" href={link} aria-disabled={!link} target="_blank" rel="noopener">Pedir no WhatsApp</a>
           </div>
         </div>
       </section>
@@ -87,13 +87,13 @@ export function Montador() {
           <ul className="grid grid-cols-4 items-end gap-2 max-lg:grid-cols-2">
             {tamanhoIds.map((id) => (
               <Ficha key={id} ativo={m.tamanho === id} aoClicar={() => porTamanho(id)} nome={volume(id)} detalhe={reais(tamanhos[id].preco)} extra={`${tamanhos[id].inclusos} inclusos`}
-                img="base-tradicional" altura={`${tamanhos[id].escala * 100}%`} />
+                img="copo-tradicional" altura={`${tamanhos[id].escala * 100}%`} />
             ))}
           </ul>
         </Passo>
         <Passo id="base" titulo="Base">
           <ul className={GRADE}>
-            {baseIds.map((id) => <Ficha key={id} ativo={m.base === id} aoClicar={() => porBase(id)} nome={bases[id].nome} detalhe={bases[id].preco ? `+ ${reais(bases[id].preco)}` : bases[id].frase} img={`base-${id}`} />)}
+            {baseIds.map((id) => <Ficha key={id} ativo={m.base === id} aoClicar={() => porBase(id)} nome={bases[id].nome} detalhe={bases[id].preco ? `+ ${reais(bases[id].preco)}` : bases[id].frase} img={`copo-${id}`} />)}
           </ul>
         </Passo>
         <Passo titulo="Recheio do meio" lado={`${m.recheio.length} de ${maximoRecheios}`}>
@@ -132,7 +132,7 @@ function Ficha({ ativo, parada = false, aoClicar, nome, detalhe, extra, img, alt
   return (
     <li>
       <button type="button" aria-pressed={ativo} aria-disabled={parada} onClick={aoClicar}
-        className={`group flex size-full flex-col rounded-[22px] p-3.5 text-left transition-[background-color,transform,box-shadow] duration-200 ease-saida active:scale-[.96] aria-disabled:cursor-not-allowed max-md:p-2.5 ${ativo ? 'bg-lima shadow-[0_5px_0_var(--color-tinta)]' : 'bg-lilas hover:bg-lilas2'}`}>
+        className={`group flex size-full flex-col rounded-[22px] p-3.5 text-left transition-[background-color,box-shadow,transform] duration-200 ease-saida active:scale-[.96] aria-disabled:cursor-not-allowed max-md:p-2.5 ${ativo ? 'bg-white ring-2 ring-acai' : 'bg-neve hover:bg-neve2'}`}>
         <span className="mb-2.5 flex h-24 w-full items-end justify-center max-md:h-18">
           <img src={`/img/${img}.webp`} alt="" loading="lazy" style={{ height: altura }} className={`w-full object-contain transition-[transform,opacity] duration-300 ease-saida group-hover:-translate-y-1 group-hover:-rotate-6 group-hover:scale-108 ${ativo ? 'scale-108 -rotate-6' : ''} ${parada ? 'opacity-35' : ''}`} />
         </span>

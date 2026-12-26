@@ -13,7 +13,7 @@ const FILAS = [complementoIds.slice(0, meio), complementoIds.slice(meio)];
 
 export function Tamanhos() {
   return (
-    <section id="tamanhos" aria-labelledby="t-tamanhos" className="scroll-mt-0 overflow-hidden bg-white pt-[calc(var(--spacing-secao)+80px)] pb-secao">
+    <section id="tamanhos" aria-labelledby="t-tamanhos" className="scroll-mt-0 overflow-hidden bg-white py-secao">
       <div className="px-margem">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <Entra><h2 id="t-tamanhos">Qual é a sua<br />fome hoje?</h2></Entra>
@@ -25,7 +25,7 @@ export function Tamanhos() {
             return (
               <li key={id}>
                 <Link href={`/monte?tamanho=${id}`} aria-label={`Montar um açaí de ${volume(id)}, ${reais(t.preco)}`} className="group block rounded-painel">
-                  <span className={`flex h-[clamp(260px,33vw,500px)] items-end justify-center bg-lilas transition-colors duration-250 group-hover:bg-lima ${i === 0 ? 'rounded-l-painel' : ''} ${i === 3 ? 'rounded-r-painel' : ''} max-md:h-[62vw] max-md:rounded-painel`}>
+                  <span className={`flex h-[clamp(260px,33vw,500px)] items-end justify-center bg-neve transition-colors duration-250 group-hover:bg-neve2 ${i === 0 ? 'rounded-l-painel' : ''} ${i === 3 ? 'rounded-r-painel' : ''} max-md:h-[62vw] max-md:rounded-painel`}>
                     <motion.span className="flex h-[90%] origin-bottom items-end pb-[6%]" initial={{ transform: 'scale(0.4)', opacity: 0 }} whileInView={{ transform: 'scale(1)', opacity: 1 }} viewport={{ once: true, amount: 0.4 }} transition={{ type: 'spring', duration: 0.8, bounce: 0.35, delay: i * 0.09 }}>
                       <img src={`/img/fav-${COPOS[id]}.webp`} alt="" loading="lazy" width={480} height={870} style={{ height: `${ALTO[id] * 100}%` }} className="w-auto origin-bottom transition-transform duration-300 ease-saida group-hover:scale-105 group-hover:-rotate-3" />
                     </motion.span>

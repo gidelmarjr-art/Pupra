@@ -4,13 +4,11 @@
   --color-*: initial;
   --color-black: #000;
   --color-white: #fff;
-  --color-roxo: #7317f0;
-  --color-roxo2: #5a0cc7;
-  --color-tinta: #16062b;
-  --color-tinta2: #26103f;
-  --color-lima: #c9f73a;
-  --color-lilas: #efe6ff;
-  --color-lilas2: #e0d0ff;
+  --color-acai: #6b1540;
+  --color-tinta: #1f0a16;
+  --color-tinta2: #371728;
+  --color-neve: #f6f4f5;
+  --color-neve2: #eae5e7;
 
   --font-titulo: var(--fonte-titulo), 'Arial Black', Impact, sans-serif;
   --font-corpo: var(--fonte-corpo), system-ui, sans-serif;
@@ -36,43 +34,40 @@
 
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 24px; interpolate-size: allow-keywords; }
-  body { @apply bg-roxo font-corpo text-base text-tinta antialiased; overflow-x: clip; }
+  body { @apply bg-white font-corpo text-base text-tinta antialiased; overflow-x: clip; }
   h1, h2, h3 { @apply font-titulo text-balance uppercase; font-weight: 900; font-stretch: 112%; letter-spacing: -0.02em; }
   h2 { @apply text-h2; }
   h3 { @apply text-h3; }
   button { cursor: pointer; }
   :focus-visible { outline: 3px solid var(--color-tinta); outline-offset: 3px; }
-  .foco-claro :focus-visible { outline-color: var(--color-lima); }
-  ::selection { background: var(--color-lima); color: var(--color-tinta); }
+  .foco-claro :focus-visible { outline-color: #fff; }
+  ::selection { background: var(--color-acai); color: #fff; }
 }
 
 @layer components {
-  /* Botão com espessura, como os ícones 3D: afunda ao apertar. */
   .botao {
-    --lado: var(--color-tinta);
     @apply inline-flex min-h-13 items-center justify-center rounded-full px-7 font-semibold whitespace-nowrap no-underline;
-    box-shadow: 0 5px 0 var(--lado);
-    transition: transform 140ms var(--ease-saida), box-shadow 140ms var(--ease-saida), background-color 160ms ease;
+    transition: transform 160ms var(--ease-saida), background-color 160ms ease;
   }
-  .botao:active { transform: translateY(5px); box-shadow: 0 0 0 var(--lado); }
+  .botao:active { transform: scale(0.96); }
   @media (hover: hover) and (pointer: fine) {
-    .botao:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--lado); }
-    .botao:active { transform: translateY(5px); box-shadow: 0 0 0 var(--lado); }
+    .botao.bg-acai:hover { background-color: #87204f; }
+    .botao.bg-white:hover, .botao.bg-neve:hover { background-color: var(--color-neve2); }
+    .botao.bg-tinta2:hover { background-color: #4b2338; }
   }
 
   /* ---------- Abertura ----------
      Linha do tempo, em segundos: 0 marca, 1.15 cortina sobe, 1.55 frutas rolam, 2.95 viram letras,
-     3.5 as letras se tingem de roxo. O copo segue o roteiro de components/Abertura.tsx. */
-  .abertura { --px: max(15.5vw, min(25vw, 50vw - 24rem)); --py: 14svh; --pc: 100%; }
+     3.75 as letras se tingem de tinta. O copo segue o roteiro de components/Abertura.tsx. */
   .letreiro {
     font-size: min(31.5vw, 62svh); line-height: 0.74; font-stretch: 82.5%; letter-spacing: -0.035em; white-space: nowrap; display: flex; justify-content: center;
   }
   /* as frutas se encostam antes de virar letra */
   .casa-letra { position: relative; display: block; padding: 0.02em 0.018em 0; animation: junta 0.75s both 2.6s; }
-  .fio-corre { animation: corre 0.42s linear infinite; }
-  /* cada letra mostra o seu pedaço da mesma foto; o roxo sobe por cima */
+  .corre { background-repeat: repeat-y; animation: corre 0.55s linear infinite; }
+  /* cada letra mostra o seu pedaço da mesma foto; a tinta sobe por cima */
   .letra {
-    display: block; color: transparent; background: linear-gradient(var(--color-roxo), var(--color-roxo)) 0 100% / 100% 0% no-repeat, url(/img/foto-frutas.webp) calc(var(--i) * 25%) 50% / 560% auto;
+    display: block; color: transparent; background: linear-gradient(var(--color-tinta), var(--color-tinta)) 0 100% / 100% 0% no-repeat, url(/img/foto-frutas.webp) calc(var(--i) * 25%) 50% / 560% auto;
     -webkit-background-clip: text; background-clip: text; transform-origin: 50% 60%;
     animation: brota 0.6s both calc(2.95s + var(--i) * 55ms), tinge 0.7s var(--ease-meio) both calc(3.75s + var(--i) * 60ms);
   }
@@ -94,7 +89,6 @@
   .sem-entrada .chega { animation: none; }
 
   @media (max-width: 900px) {
-    .abertura { --px: 40vw; --py: 5svh; --pc: 77%; }
     .letreiro { font-size: 42vw; font-stretch: 58%; line-height: 0.76; letter-spacing: -0.03em; }
   }
 
@@ -137,7 +131,7 @@
   0% { animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.5); }
   34% { transform: translateX(calc((2 - var(--i)) * 0.1em)); animation-timing-function: var(--ease-saida); }
 }
-@keyframes corre { from { transform: translateY(0); } to { transform: translateY(50%); } }
+@keyframes corre { from { transform: translateY(var(--tira)); } to { transform: translateY(0); } }
 @keyframes estoura { 45% { transform: scale(0.82); } 100% { transform: scale(1.35); opacity: 0; } }
 @keyframes brota {
   0% { transform: scale(0); animation-timing-function: var(--ease-saida); }

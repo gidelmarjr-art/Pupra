@@ -12,13 +12,13 @@ export function Duvidas() {
             <img src="/img/3d-conversa.webp" alt="" loading="lazy" width={247} height={244} className="flutua size-28 object-contain" />
             <div><p className="max-w-60">Faltou alguma resposta? Mande uma mensagem.</p></div>
           </div>
-          <a href={linkWhatsApp('Oi, Pupra! Tenho uma dúvida:')} target="_blank" rel="noopener" className="botao mt-7 bg-lima">Perguntar no WhatsApp</a>
+          <a href={linkWhatsApp('Oi, Pupra! Tenho uma dúvida:')} target="_blank" rel="noopener" className="botao mt-7 bg-acai text-white">Perguntar no WhatsApp</a>
         </Entra>
       </div>
       <Entra atraso={0.07}>
         <div className="space-y-2">
           {duvidas.map((d, i) => (
-            <details key={d.p} name="duvida" open={i === 0} className="duvida rounded-[24px] bg-lilas transition-colors duration-200 open:bg-lilas2">
+            <details key={d.p} name="duvida" open={i === 0} className="duvida rounded-[24px] bg-neve">
               <summary className="flex cursor-pointer items-center justify-between gap-6 rounded-[24px] px-7 py-5 text-lead font-semibold max-md:px-5">
                 {d.p}
                 <svg viewBox="0 0 24 24" className="mais size-6 shrink-0" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true"><path d="M4 12h16M12 4v16" /></svg>

@@ -28,18 +28,18 @@ export const tamanhoIds = [300, 500, 700, 1000] as const satisfies readonly Tama
 /** Cada complemento além dos inclusos no tamanho. */
 export const precoExtra = 3;
 
-/* A foto de cada base é base-<id>.webp. `cor` pinta a superfície enquanto o copo enche. */
+/* Fotos de cada base: copo-<id>.webp, monte-<id>.webp e jorro-<id>.webp. `cor` pinta a superfície enquanto o copo enche. */
 export const bases = {
-  tradicional: { nome: 'Tradicional', frase: 'Açaí com guaraná', preco: 0, cor: '#6d2464' },
-  banana: { nome: 'Com banana', frase: 'Batido com a fruta', preco: 0, cor: '#a86c97' },
-  morango: { nome: 'Com morango', frase: 'Batido com a fruta', preco: 0, cor: '#b02a65' },
-  zero: { nome: 'Zero açúcar', frase: 'Só a polpa', preco: 3, cor: '#432060' },
-  cupuacu: { nome: 'Cupuaçu', frase: 'Creme da fruta', preco: 4, cor: '#f1e6cc' },
+  tradicional: { nome: 'Tradicional', frase: 'Açaí com guaraná', preco: 0, cor: '#4a1029' },
+  banana: { nome: 'Com banana', frase: 'Batido com a fruta', preco: 0, cor: '#a8718f' },
+  morango: { nome: 'Com morango', frase: 'Batido com a fruta', preco: 0, cor: '#b0214f' },
+  zero: { nome: 'Zero açúcar', frase: 'Só a polpa', preco: 3, cor: '#35173f' },
+  cupuacu: { nome: 'Cupuaçu', frase: 'Creme da fruta', preco: 4, cor: '#efe2c4' },
 } as const;
 export type BaseId = keyof typeof bases;
 export const baseIds = Object.keys(bases) as BaseId[];
 
-/* Camada no meio do copo: recheio-<id>.webp e icone-<icone>.webp. */
+/* Creme mesclado na parede do copo: veio-<id>.webp e icone-<icone>.webp. */
 export const recheios = {
   ninho: { nome: 'Creme de ninho', icone: 'leite-em-po', preco: 4 },
   avela: { nome: 'Creme de avelã', icone: 'avela', preco: 4 },
@@ -59,28 +59,37 @@ export const grupos: readonly { id: Grupo; nome: string; limite: number }[] = [
 export interface Complemento {
   nome: string;
   grupo: Grupo;
-  /** altura / largura da foto da camada */
-  razao: number;
-  /** caldas: altura / largura de fio-<id>.webp, a versão que escorre sobre outros complementos */
-  fio?: number;
+  /** Como as peças caem no copo. Sem isto é calda: escorre por cima de tudo (fio-<id>.webp). */
+  solta?: {
+    /** quantas peças */
+    n: number;
+    /** largura de cada uma, em larguras de copo */
+    w: number;
+    /** quanto a peça afunda no que está embaixo, em alturas dela */
+    afunda: number;
+    /** até quantos graus ela tomba */
+    giro: number;
+    /** altura / largura de p-<id>-1.webp, -2, -3... */
+    razoes: readonly number[];
+  };
 }
-/* Fotos: <id>.webp é a camada no copo; icone-<id>.webp é o ícone. A ordem aqui é a do copo, de baixo para cima. */
+/* Fotos: p-<id>-<n>.webp são as peças que caem no copo; icone-<id>.webp é o ícone. */
 export const complementos = {
-  banana: { nome: 'Banana', grupo: 'fruta', razao: 0.4981 },
-  manga: { nome: 'Manga', grupo: 'fruta', razao: 0.5811 },
-  kiwi: { nome: 'Kiwi', grupo: 'fruta', razao: 0.5661 },
-  uva: { nome: 'Uva verde', grupo: 'fruta', razao: 0.579 },
-  morango: { nome: 'Morango', grupo: 'fruta', razao: 0.4728 },
-  mirtilo: { nome: 'Mirtilo', grupo: 'fruta', razao: 0.4949 },
-  castanha: { nome: 'Castanha', grupo: 'crocante', razao: 0.4412 },
-  granola: { nome: 'Granola', grupo: 'crocante', razao: 0.4384 },
-  pacoca: { nome: 'Paçoca', grupo: 'crocante', razao: 0.4433 },
-  granulado: { nome: 'Granulado', grupo: 'crocante', razao: 0.4847 },
-  coco: { nome: 'Coco ralado', grupo: 'crocante', razao: 0.4384 },
-  'leite-em-po': { nome: 'Leite em pó', grupo: 'crocante', razao: 0.4869 },
-  'leite-condensado': { nome: 'Leite condensado', grupo: 'calda', razao: 0.5875, fio: 0.6055 },
-  avela: { nome: 'Creme de avelã', grupo: 'calda', razao: 0.6279, fio: 0.623 },
-  'calda-morango': { nome: 'Calda de morango', grupo: 'calda', razao: 0.646, fio: 0.6 },
+  banana: { nome: 'Banana', grupo: 'fruta', solta: { n: 4, w: 0.23, afunda: 0.24, giro: 26, razoes: [1, 1.039, 1.151] } },
+  manga: { nome: 'Manga', grupo: 'fruta', solta: { n: 6, w: 0.17, afunda: 0.26, giro: 32, razoes: [1.033, 0.941, 0.977, 1.07] } },
+  kiwi: { nome: 'Kiwi', grupo: 'fruta', solta: { n: 4, w: 0.24, afunda: 0.24, giro: 24, razoes: [1.015, 1.232, 1.285, 0.794] } },
+  uva: { nome: 'Uva verde', grupo: 'fruta', solta: { n: 6, w: 0.165, afunda: 0.26, giro: 40, razoes: [0.963, 1.102, 1.026, 0.986] } },
+  morango: { nome: 'Morango', grupo: 'fruta', solta: { n: 4, w: 0.24, afunda: 0.24, giro: 34, razoes: [1.186, 1.132, 1.322, 0.975] } },
+  mirtilo: { nome: 'Mirtilo', grupo: 'fruta', solta: { n: 9, w: 0.115, afunda: 0.28, giro: 60, razoes: [0.985, 1.037, 0.749, 0.995] } },
+  castanha: { nome: 'Castanha', grupo: 'crocante', solta: { n: 7, w: 0.15, afunda: 0.26, giro: 50, razoes: [0.765, 1.433, 0.724, 0.842] } },
+  granola: { nome: 'Granola', grupo: 'crocante', solta: { n: 10, w: 0.125, afunda: 0.3, giro: 80, razoes: [0.923, 1.037, 1.009, 1.052] } },
+  pacoca: { nome: 'Paçoca', grupo: 'crocante', solta: { n: 7, w: 0.14, afunda: 0.28, giro: 40, razoes: [0.926, 0.95, 0.955, 0.983] } },
+  granulado: { nome: 'Granulado', grupo: 'crocante', solta: { n: 5, w: 0.25, afunda: 0.34, giro: 10, razoes: [0.39, 0.483, 0.397] } },
+  coco: { nome: 'Coco ralado', grupo: 'crocante', solta: { n: 5, w: 0.25, afunda: 0.34, giro: 10, razoes: [0.516, 0.612, 0.47] } },
+  'leite-em-po': { nome: 'Leite em pó', grupo: 'crocante', solta: { n: 5, w: 0.25, afunda: 0.34, giro: 8, razoes: [0.413, 0.514, 0.419] } },
+  'leite-condensado': { nome: 'Leite condensado', grupo: 'calda' },
+  avela: { nome: 'Creme de avelã', grupo: 'calda' },
+  'calda-morango': { nome: 'Calda de morango', grupo: 'calda' },
 } as const satisfies Record<string, Complemento>;
 export type ComplementoId = keyof typeof complementos;
 export const complementoIds = Object.keys(complementos) as ComplementoId[];
@@ -96,16 +105,14 @@ export interface Favorito {
   razao: number;
   /** ícones que saltam do copo quando ele está no centro */
   icones: readonly [string, string, string, string];
-  fundo: string;
-  texto: 'claro' | 'escuro';
 }
 export const favoritos: readonly Favorito[] = [
-  { id: 'raiz', nome: 'Raiz', frase: 'Banana, granola e um fio de mel. Do jeito que começou.', preco: 22, razao: 1.8368, icones: ['banana', 'granola', 'acai', 'banana'], fundo: '#FFC21A', texto: 'escuro' },
-  { id: 'ninho', nome: 'Ninho', frase: 'Morango, leite em pó e creme de ninho até o fundo do copo.', preco: 26, razao: 1.8091, icones: ['morango', 'leite-em-po', 'leite-condensado', 'morango-meio'], fundo: '#FF6F91', texto: 'escuro' },
-  { id: 'tropico', nome: 'Trópico', frase: 'Manga, kiwi e coco ralado. Verão o ano inteiro.', preco: 24, razao: 1.8087, icones: ['manga', 'kiwi', 'coco-fruta', 'manga'], fundo: '#A5E02B', texto: 'escuro' },
-  { id: 'pecado', nome: 'Pecado', frase: 'Creme de avelã escorrendo, morango e granulado.', preco: 28, razao: 1.8514, icones: ['avela', 'morango', 'granulado', 'canudo'], fundo: '#C9162B', texto: 'claro' },
-  { id: 'arraia', nome: 'Arraiá', frase: 'Paçoca, castanha e banana, com fio de caramelo.', preco: 26, razao: 1.7207, icones: ['pacoca', 'castanha', 'banana', 'pacoca'], fundo: '#FF8A1F', texto: 'escuro' },
-  { id: 'geleira', nome: 'Geleira', frase: 'Mirtilo, coco ralado e leite em pó por cima.', preco: 26, razao: 1.7484, icones: ['mirtilo', 'coco', 'leite-em-po', 'mirtilo'], fundo: '#2456F0', texto: 'claro' },
+  { id: 'raiz', nome: 'Raiz', frase: 'Banana, granola e um fio de mel. Do jeito que começou.', preco: 22, razao: 1.8368, icones: ['banana', 'granola', 'acai', 'banana'] },
+  { id: 'ninho', nome: 'Ninho', frase: 'Morango, leite em pó e creme de ninho até o fundo do copo.', preco: 26, razao: 1.8091, icones: ['morango', 'leite-em-po', 'leite-condensado', 'morango-meio'] },
+  { id: 'tropico', nome: 'Trópico', frase: 'Manga, kiwi e coco ralado. Verão o ano inteiro.', preco: 24, razao: 1.8087, icones: ['manga', 'kiwi', 'coco-fruta', 'manga'] },
+  { id: 'pecado', nome: 'Pecado', frase: 'Creme de avelã escorrendo, morango e granulado.', preco: 28, razao: 1.8514, icones: ['avela', 'morango', 'granulado', 'canudo'] },
+  { id: 'arraia', nome: 'Arraiá', frase: 'Paçoca, castanha e banana, com fio de caramelo.', preco: 26, razao: 1.7207, icones: ['pacoca', 'castanha', 'banana', 'pacoca'] },
+  { id: 'geleira', nome: 'Geleira', frase: 'Mirtilo, coco ralado e leite em pó por cima.', preco: 26, razao: 1.7484, icones: ['mirtilo', 'coco', 'leite-em-po', 'mirtilo'] },
 ];
 
 export interface Avaliacao {

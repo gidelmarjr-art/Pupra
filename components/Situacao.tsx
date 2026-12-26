@@ -14,12 +14,12 @@ function useSituacao() {
   return s;
 }
 
-/** `claro`: sobre fundo escuro ou roxo. */
+/** `claro`: sobre fundo escuro. */
 export function Situacao({ claro = false, className = '' }: { claro?: boolean; className?: string }) {
   const s = useSituacao();
   return (
     <p className={`flex min-h-[1.5em] items-center gap-2.5 font-semibold ${className}`}>
-      {s && <><span className={`size-2.5 rounded-full ${s.aberto ? (claro ? 'bg-lima' : 'bg-[#4f9d12]') : 'bg-[#ff5a4d]'}`} aria-hidden="true" />{s.texto}</>}
+      {s && <><span className={`size-2.5 rounded-full ${s.aberto ? (claro ? 'bg-[#7ed957]' : 'bg-[#3f8f1f]') : 'bg-[#ff5a4d]'}`} aria-hidden="true" />{s.texto}</>}
     </p>
   );
 }
