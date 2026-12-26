@@ -19,113 +19,58 @@ Landing page da açaiteria Pupra. Quem visita conhece os favoritos da casa, mont
 
 ## Tecnologias
 
-| Ferramenta | Uso |
-|---|---|
-| [Next.js 16](https://nextjs.org) (App Router) | Páginas geradas de forma estática |
-| [React 19](https://react.dev) e [TypeScript](https://www.typescriptlang.org) | Interface |
-| [Tailwind CSS 4](https://tailwindcss.com) | Estilos e cores, em `app/globals.css` |
-| [Motion](https://motion.dev) | Animações |
+| Ferramenta                                                                   | Uso                                       |
+| ---------------------------------------------------------------------------- | ----------------------------------------- |
+| [Next.js 16](https://nextjs.org) (App Router)                                | Páginas geradas de forma estática         |
+| [React 19](https://react.dev) e [TypeScript](https://www.typescriptlang.org) | Interface                                 |
+| [Tailwind CSS 4](https://tailwindcss.com)                                    | Estilos e cores, em `src/app/globals.css` |
+| [Motion](https://motion.dev)                                                 | Animações                                 |
 
 O site não usa banco de dados nem API própria.
-
-## Como rodar
-
-Você precisa do [Node.js](https://nodejs.org) 20.9 ou mais novo.
-
-```bash
-git clone https://github.com/gidelmarjr-art/PupraA-ai.git
-cd PupraA-ai
-npm install
-npm run dev
-```
-
-Depois, abra <http://localhost:3000>.
-
-| Comando | O que faz |
-|---|---|
-| `npm run dev` | Abre o site para desenvolvimento e atualiza a cada mudança |
-| `npm run build` | Gera a versão de produção. Precisa de internet, para baixar as fontes |
-| `npm run start` | Serve a versão gerada pelo `build` |
-| `npm run tipos` | Confere os tipos do TypeScript |
-
-## Onde mudar cada coisa
-
-Quase tudo o que muda no dia a dia fica em [`lib/dados.ts`](lib/dados.ts):
-
-| Para mudar | Procure por |
-|---|---|
-| WhatsApp, telefone, Instagram e endereço | `contato` |
-| Horário de funcionamento | `horarios` |
-| Tamanhos, preços e complementos inclusos | `tamanhos` |
-| Preço de cada complemento a mais | `precoExtra` |
-| Bases, recheios e complementos | `bases`, `recheios`, `complementos` |
-| Copos prontos | `favoritos` |
-| Seção "Do pé ao copo" | `caminho` |
-| Loja, retirada, entrega e pagamento | `jeitos`, `pagamento` |
-| Avaliações e dúvidas | `avaliacoes`, `duvidas` |
-
-O número do WhatsApp vai só com dígitos, com DDI e DDD, como `5511999998888`. Se ficar vazio, o WhatsApp abre com a mensagem pronta e a pessoa escolhe para quem enviar.
-
-As cores ficam no começo de [`app/globals.css`](app/globals.css), com a regra de uso comentada. Os demais textos ficam no componente de cada seção.
 
 ## Estrutura
 
 ```text
-app/
-  page.tsx        página inicial, com a ordem das seções
-  monte/          página do montador
-  layout.tsx      fontes, título e dados de compartilhamento
-  globals.css     cores, tamanhos de texto e animações em CSS
-components/       uma seção ou peça da interface por arquivo
-lib/
-  dados.ts        conteúdo: contatos, preços, cardápio e textos
-  copo.ts         regras do copo: camadas, medidas e preço
-  loja.ts         links do WhatsApp e do mapa, horários
-  reduz.ts        leitura da opção "reduzir movimento"
-public/img/       imagens usadas no site
-ferramentas/      scripts que recortam e tratam as imagens
-docs/             imagens deste README
+src/
+  app/                rotas do Next.js
+    page.tsx          página inicial, com a ordem das seções
+    monte/            página do montador
+    layout.tsx        fontes, título e dados de compartilhamento
+    globals.css       cores, tamanhos de texto e animações em CSS
+  components/
+    layout/           topo e rodapé
+    secoes/           uma seção da página inicial por arquivo
+    montador/         montador e o copo animado
+    ui/               peças menores, usadas em várias seções
+  lib/
+    dados.ts          conteúdo: contatos, preços, cardápio e textos
+    copo.ts           regras do copo: camadas, medidas e preço
+    loja.ts           links do WhatsApp e do mapa, horários
+    reduz.ts          leitura da opção "reduzir movimento"
+public/img/
+  3d/                 ícones 3D
+  copo/               camadas do copo animado
+  favoritos/          copos prontos da casa
+  fotos/              fotos das seções
+  icones/             ícones dos ingredientes
+  pecas/              frutas e crocantes soltos, que caem no copo
+scripts/              recorte e tratamento das imagens
+docs/                 imagens deste README
 ```
 
 A página inicial segue esta ordem:
 
-| Seção | Componente |
-|---|---|
-| Abertura | `Abertura` |
-| Os favoritos da casa | `Favoritos` |
-| Banner do montador | `Convite` |
-| O que tem na Pupra | `Cardapio` |
-| Tamanhos | `Tamanhos` |
-| Do pé ao copo | `Caminho` |
-| A casa | `Casa` |
-| Três jeitos de tomar | `Pedir` |
-| Avaliações | `Avaliacoes` |
-| Dúvidas | `Duvidas` |
-| Demonstração do montador | `Monte` |
-| Rodapé | `Rodape` |
-
-## Imagens
-
-As fotos e os ícones foram gerados com inteligência artificial e são ilustrativos.
-
-Os originais ficam em `fontes-img/`, que não vai para o repositório. O site funciona sem essa pasta. Ela só é necessária para refazer os recortes de `public/img/`:
-
-```bash
-node ferramentas/recortar.mjs
-node ferramentas/pecas.mjs
-```
-
-## Antes de publicar
-
-- [ ] Preencher os contatos reais em `contato`
-- [ ] Conferir preços, tamanhos e horários com a loja
-- [ ] Trocar as avaliações por depoimentos reais e autorizados
-- [ ] Confirmar os textos de "Do pé ao copo", entrega, retirada e pagamento
-- [ ] Confirmar as frases da abertura, como "cortada aqui, toda manhã", em `components/Abertura.tsx`
-- [ ] Definir a variável `NEXT_PUBLIC_SITE_URL` com o endereço do site
-
-`NEXT_PUBLIC_SITE_URL` é usada na imagem que aparece quando alguém compartilha o link. Defina antes do `npm run build`, no serviço de hospedagem ou em um arquivo `.env.local`:
-
-```bash
-NEXT_PUBLIC_SITE_URL=https://www.exemplo.com.br
-```
+| Seção                    | Componente   |
+| ------------------------ | ------------ |
+| Abertura                 | `Abertura`   |
+| Os favoritos da casa     | `Favoritos`  |
+| Banner do montador       | `Convite`    |
+| O que tem na Pupra       | `Cardapio`   |
+| Tamanhos                 | `Tamanhos`   |
+| Do pé ao copo            | `Caminho`    |
+| A casa                   | `Casa`       |
+| Três jeitos de tomar     | `Pedir`      |
+| Avaliações               | `Avaliacoes` |
+| Dúvidas                  | `Duvidas`    |
+| Demonstração do montador | `Monte`      |
+| Rodapé                   | `Rodape`     |

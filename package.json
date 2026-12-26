@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "tipos": "tsc --noEmit"
+    "tipos": "tsc --noEmit",
+    "imagens": "node scripts/recortar.mjs && node scripts/pecas.mjs"
   },
   "dependencies": {
     "motion": "^15.0.3",
