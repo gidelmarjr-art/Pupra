@@ -1,0 +1,165 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-*: initial;
+  --color-black: #000;
+  --color-white: #fff;
+  --color-roxo: #7317f0;
+  --color-roxo2: #5a0cc7;
+  --color-tinta: #16062b;
+  --color-tinta2: #26103f;
+  --color-lima: #c9f73a;
+  --color-lilas: #efe6ff;
+  --color-lilas2: #e0d0ff;
+
+  --font-titulo: var(--fonte-titulo), 'Arial Black', Impact, sans-serif;
+  --font-corpo: var(--fonte-corpo), system-ui, sans-serif;
+
+  --text-peq: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.5;
+  --text-lead: 1.25rem;
+  --text-lead--line-height: 1.4;
+  --text-h3: clamp(1.375rem, 1.2rem + 0.7vw, 1.875rem);
+  --text-h3--line-height: 1.05;
+  --text-h2: clamp(2.5rem, 1.35rem + 4.6vw, 5.75rem);
+  --text-h2--line-height: 0.92;
+
+  --radius-painel: clamp(24px, 2.6vw, 40px);
+  --spacing-margem: clamp(16px, 2.6vw, 40px);
+  --spacing-secao: clamp(88px, 10vw, 160px);
+
+  --ease-saida: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-meio: cubic-bezier(0.77, 0, 0.175, 1);
+  --breakpoint-md: 56.3125rem; /* 901px: abaixo disso vale a composição de celular */
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; interpolate-size: allow-keywords; }
+  body { @apply bg-roxo font-corpo text-base text-tinta antialiased; overflow-x: clip; }
+  h1, h2, h3 { @apply font-titulo text-balance uppercase; font-weight: 900; font-stretch: 112%; letter-spacing: -0.02em; }
+  h2 { @apply text-h2; }
+  h3 { @apply text-h3; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-tinta); outline-offset: 3px; }
+  .foco-claro :focus-visible { outline-color: var(--color-lima); }
+  ::selection { background: var(--color-lima); color: var(--color-tinta); }
+}
+
+@layer components {
+  /* Botão com espessura, como os ícones 3D: afunda ao apertar. */
+  .botao {
+    --lado: var(--color-tinta);
+    @apply inline-flex min-h-13 items-center justify-center rounded-full px-7 font-semibold whitespace-nowrap no-underline;
+    box-shadow: 0 5px 0 var(--lado);
+    transition: transform 140ms var(--ease-saida), box-shadow 140ms var(--ease-saida), background-color 160ms ease;
+  }
+  .botao:active { transform: translateY(5px); box-shadow: 0 0 0 var(--lado); }
+  @media (hover: hover) and (pointer: fine) {
+    .botao:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--lado); }
+    .botao:active { transform: translateY(5px); box-shadow: 0 0 0 var(--lado); }
+  }
+
+  /* ---------- Abertura ----------
+     Linha do tempo, em segundos: 0 marca, 1.15 cortina sobe, 1.55 frutas rolam, 2.95 viram letras,
+     3.5 as letras se tingem de roxo. O copo segue o roteiro de components/Abertura.tsx. */
+  .abertura { --px: max(15.5vw, min(25vw, 50vw - 24rem)); --py: 14svh; --pc: 100%; }
+  .letreiro {
+    font-size: min(31.5vw, 62svh); line-height: 0.74; font-stretch: 82.5%; letter-spacing: -0.035em; white-space: nowrap; display: flex; justify-content: center;
+  }
+  /* as frutas se encostam antes de virar letra */
+  .casa-letra { position: relative; display: block; padding: 0.02em 0.018em 0; animation: junta 0.75s both 2.6s; }
+  .fio-corre { animation: corre 0.42s linear infinite; }
+  /* cada letra mostra o seu pedaço da mesma foto; o roxo sobe por cima */
+  .letra {
+    display: block; color: transparent; background: linear-gradient(var(--color-roxo), var(--color-roxo)) 0 100% / 100% 0% no-repeat, url(/img/foto-frutas.webp) calc(var(--i) * 25%) 50% / 560% auto;
+    -webkit-background-clip: text; background-clip: text; transform-origin: 50% 60%;
+    animation: brota 0.6s both calc(2.95s + var(--i) * 55ms), tinge 0.7s var(--ease-meio) both calc(3.75s + var(--i) * 60ms);
+  }
+  .fruta { position: absolute; top: 50%; left: 50%; width: 0.58em; height: 0.58em; margin: -0.29em 0 0 -0.29em; animation: 0.95s linear both var(--t); }
+  .fruta img { width: 100%; height: 100%; object-fit: contain; animation: estoura 0.32s ease-in both calc(2.86s + var(--i) * 55ms); }
+  .vem-esq { animation-name: rola-esq; animation-timing-function: cubic-bezier(0.2, 0.75, 0.35, 1); }
+  .vem-dir { animation-name: rola-dir; animation-timing-function: cubic-bezier(0.2, 0.75, 0.35, 1); }
+  .vem-alto { animation-name: despenca; }
+  .cortina { animation: abre 0.85s var(--ease-meio) both 1.15s; pointer-events: none; }
+  .marca { animation: marca-sai 0.3s ease-in both 1.05s; }
+  .marca img { animation: marca-copo 0.7s both; }
+  .marca-letra { animation: sobe 0.5s var(--ease-saida) both calc(0.22s + var(--i) * 45ms); }
+  .chega { animation: chega 0.6s var(--ease-saida) both calc(2s + var(--a, 0s)); }
+
+  .sem-entrada .cortina { display: none; }
+  .sem-entrada .fruta { display: none; }
+  .sem-entrada .casa-letra { animation: none; }
+  .sem-entrada .letra { animation: none; background-size: 100% 100%, 560% auto; }
+  .sem-entrada .chega { animation: none; }
+
+  @media (max-width: 900px) {
+    .abertura { --px: 40vw; --py: 5svh; --pc: 77%; }
+    .letreiro { font-size: 42vw; font-stretch: 58%; line-height: 0.76; letter-spacing: -0.03em; }
+  }
+
+  /* ---------- Faixas corridas ---------- */
+  .esteira { display: flex; width: max-content; animation: esteira var(--tempo, 40s) linear infinite; }
+  .esteira.volta { animation-direction: reverse; }
+  .parada .esteira { animation-play-state: paused; }
+
+  /* ---------- Dúvidas ---------- */
+  .duvida::details-content { height: 0; overflow: clip; transition: height 260ms var(--ease-saida), content-visibility 260ms allow-discrete; }
+  .duvida[open]::details-content { height: auto; }
+  .duvida summary { list-style: none; }
+  .duvida summary::-webkit-details-marker { display: none; }
+  .duvida .mais { transition: transform 200ms var(--ease-saida); }
+  .duvida[open] .mais { transform: rotate(45deg); }
+
+  .flutua { animation: flutua var(--t, 3.4s) ease-in-out var(--d, 0s) infinite alternate; }
+}
+
+@keyframes sobe { from { transform: translateY(105%); } }
+@keyframes abre { to { transform: translateY(calc(-100% - 130px)); visibility: hidden; } }
+@keyframes marca-copo {
+  0% { transform: translateY(40%) rotate(-24deg) scale(0); animation-timing-function: var(--ease-saida); }
+  55% { transform: translateY(-6%) rotate(8deg) scale(1.12); }
+  78% { transform: translateY(0) rotate(-4deg) scale(0.97, 1.02); }
+  100% { transform: none; }
+}
+@keyframes marca-sai { to { transform: scale(0.9); opacity: 0; } }
+@keyframes rola-esq { from { transform: translateX(-105vw) rotate(-900deg); } to { transform: none; } }
+@keyframes rola-dir { from { transform: translateX(105vw) rotate(900deg); } to { transform: none; } }
+@keyframes despenca {
+  0% { transform: translateY(-95svh) rotate(-220deg); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+  50% { transform: translateY(0) rotate(0deg) scale(1.14, 0.8); animation-timing-function: ease-out; }
+  70% { transform: translateY(-16%) rotate(14deg); animation-timing-function: ease-in; }
+  88% { transform: translateY(0) rotate(0deg) scale(1.05, 0.94); }
+  100% { transform: none; }
+}
+@keyframes junta {
+  0%, 100% { transform: none; }
+  0% { animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.5); }
+  34% { transform: translateX(calc((2 - var(--i)) * 0.1em)); animation-timing-function: var(--ease-saida); }
+}
+@keyframes corre { from { transform: translateY(0); } to { transform: translateY(50%); } }
+@keyframes estoura { 45% { transform: scale(0.82); } 100% { transform: scale(1.35); opacity: 0; } }
+@keyframes brota {
+  0% { transform: scale(0); animation-timing-function: var(--ease-saida); }
+  45% { transform: scale(1.1, 1.06); }
+  70% { transform: scale(0.97, 1.02); }
+  100% { transform: none; }
+}
+@keyframes chega { from { opacity: 0; transform: translateY(24px); } }
+@keyframes tinge { to { background-size: 100% 100%, 560% auto; } }
+@keyframes esteira { to { transform: translateX(-50%); } }
+@keyframes flutua { from { transform: translateY(5%) rotate(-4deg); } to { transform: translateY(-5%) rotate(5deg); } }
+
+@media (hover: hover) and (pointer: fine) {
+  .esteiras:hover .esteira { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .esteira, .flutua { animation: none; }
+  .cortina, .fruta { display: none; }
+  .casa-letra { animation: none; }
+  .letra { animation: none; background-size: 100% 100%, 560% auto; }
+  .chega { animation: none; }
+  .entra { transform: none !important; }
+  .duvida::details-content { transition: none; }
+}
