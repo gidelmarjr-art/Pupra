@@ -115,6 +115,14 @@ export const favoritos: readonly Favorito[] = [
   { id: 'geleira', nome: 'Geleira', frase: 'Mirtilo, coco ralado e leite em pó por cima.', preco: 26, razao: 1.7484, icones: ['mirtilo', 'coco', 'leite-em-po', 'mirtilo'] },
 ];
 
+/* História fictícia, só para ocupar o espaço: confirme cada frase com a loja antes de publicar. Fotos: foto-<foto>.webp. */
+export const caminho: readonly { nome: string; texto: string; foto: string; alt: string }[] = [
+  { nome: 'Colheita', texto: 'O açaí vem de famílias ribeirinhas do Pará. O cacho é cortado de manhã cedo, no dia em que fica maduro.', foto: 'colheita', alt: 'Palmeiras de açaí carregadas de cachos, com neblina entre os troncos' },
+  { nome: 'Polpa', texto: 'A fruta é batida com pouca água e congelada no mesmo dia. É por isso que o nosso sai grosso.', foto: 'polpa', alt: 'Polpa grossa de açaí caindo da despolpadeira em uma bacia de aço' },
+  { nome: 'Frutas', texto: 'Morango, banana, manga e kiwi chegam toda manhã e são cortados aqui, antes de a loja abrir.', foto: 'frutas-corte', alt: 'Morango, banana, kiwi, manga e mirtilo cortados sobre uma tábua branca' },
+  { nome: 'Entrega', texto: 'O copo sai fechado, em bolsa térmica. A gente só bate o seu quando o entregador já está na porta.', foto: 'entrega', alt: 'Dois copos de açaí com tampa ao lado de uma bolsa térmica aberta' },
+];
+
 export interface Avaliacao {
   nome: string;
   contexto: string;

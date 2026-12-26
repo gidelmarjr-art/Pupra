@@ -1,6 +1,8 @@
 import { Abertura } from '@/components/Abertura';
 import { Avaliacoes } from '@/components/Avaliacoes';
+import { Caminho } from '@/components/Caminho';
 import { Casa } from '@/components/Casa';
+import { Convite } from '@/components/Convite';
 import { Duvidas } from '@/components/Duvidas';
 import { Favoritos } from '@/components/Favoritos';
 import { Monte } from '@/components/Monte';
@@ -15,11 +17,13 @@ export default function Inicio() {
       <main id="conteudo">
         <Abertura />
         <Favoritos />
+        <Convite />
         <Tamanhos />
-        <Monte />
+        <Caminho />
         <Casa />
         <Avaliacoes />
         <Duvidas />
+        <Monte />
       </main>
       <Rodape />
     </>

@@ -121,8 +121,19 @@ async function icones() {
   await Promise.all(nomes.filter(Boolean).map(async (n) => sobrio(await img(f[n]).png().toBuffer(), n, 400)));
 }
 
+/** Cena do convite: o céu do lado do texto fica mais fundo, para o branco ter contraste. A grama não muda. */
+async function cena() {
+  const p = await cru(sharp(`${S}cena.png`)), { d, W, H } = p, fundo = [2, 84, 184];
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = (y * W + x) * 4, ceu = 1 - passo(0, 42, d[i + 1] - d[i + 2]); // na grama o verde passa do azul
+    const k = ceu * 0.86 * (1 - passo(0.2, 0.6, x / W)); // o copo começa em 0,62
+    for (let q = 0; q < 3; q++) d[i + q] = Math.round(d[i + q] * (1 - k) + fundo[q] * k);
+  }
+  await img(p).webp({ quality: 84 }).toFile(`${D}foto-cena.webp`);
+}
+
 await Promise.all([
-  icones(), ...[['loja', 1400], ['maos', 900], ['batida', 900]].map(([n, w]) => sobrio(`${S}${n}.png`, `foto-${n}`, w, true)),
+  cena(), icones(), ...[['loja', 1400], ['maos', 900], ['batida', 900]].map(([n, w]) => sobrio(`${S}${n}.png`, `foto-${n}`, w, true)),
   sharp(`${S}marmore.png`).extract({ left: 100, top: 420, width: 800, height: 120 }).resize(600, 60, { fit: 'fill' }).webp({ quality: 80 }).toFile(`${D}foto-superficie.webp`),
   folha('pec1', 4, 3, [...quatro('morango'), ...quatro('banana'), ...quatro('kiwi')], 300),
   folha('pec2', 4, 3, [...quatro('manga'), ...quatro('uva'), ...quatro('mirtilo')], 260),

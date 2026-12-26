@@ -26,6 +26,7 @@ export function Rodape() {
         <Coluna titulo="O site">
           <Link className={LINK} href="/monte">Monte o seu</Link>
           <Link className={LINK} href="/#tamanhos">Tamanhos</Link>
+          <Link className={LINK} href="/#caminho">Do pé ao copo</Link>
           <Link className={LINK} href="/#casa">A casa</Link>
           <Link className={LINK} href="/#avaliacoes">Avaliações</Link>
           <Link className={LINK} href="/#duvidas">Dúvidas</Link>

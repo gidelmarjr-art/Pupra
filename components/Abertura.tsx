@@ -11,23 +11,23 @@ import { Situacao } from './Situacao';
 
 /* Cada letra chega como a fruta que a preenche: P e U pela esquerda, P do alto, R e A pela direita. */
 const LETRAS = [
-  { l: 'P', fruta: 'morango', de: 'esq', t: 1.75 },
-  { l: 'U', fruta: 'granola', de: 'esq', t: 1.55 },
-  { l: 'P', fruta: 'kiwi', de: 'alto', t: 2.0 },
-  { l: 'R', fruta: 'mirtilo', de: 'dir', t: 1.55 },
-  { l: 'A', fruta: 'banana', de: 'dir', t: 1.75 },
+  { l: 'P', fruta: 'morango', de: 'esq', t: 1.1 },
+  { l: 'U', fruta: 'granola', de: 'esq', t: 0.95 },
+  { l: 'P', fruta: 'kiwi', de: 'alto', t: 1.25 },
+  { l: 'R', fruta: 'mirtilo', de: 'dir', t: 0.95 },
+  { l: 'A', fruta: 'banana', de: 'dir', t: 1.1 },
 ] as const;
 
 /* O copo se monta sozinho depois das letras. Tempos em segundos desde o começo da entrada. */
 const PRONTO: Montagem = { tamanho: 1000, base: 'tradicional', recheio: ['ninho'], complementos: ['granola', 'morango', 'banana', 'mirtilo'] };
 const NADA: Montagem = { tamanho: null, base: null, recheio: [], complementos: [] };
-const ENCHE = 1.5;
+const ENCHE = 0.8;
 const ROTEIRO: readonly [number, Montagem][] = [
-  [3.35, { ...NADA, tamanho: 1000 }],
-  [3.75, { ...PRONTO, complementos: [] }],
-  ...PRONTO.complementos.map((_, i): [number, Montagem] => [5.45 + i * 0.42, { ...PRONTO, complementos: PRONTO.complementos.slice(0, i + 1) }]),
+  [2.15, { ...NADA, tamanho: 1000 }],
+  [2.5, { ...PRONTO, complementos: [] }],
+  ...PRONTO.complementos.map((_, i): [number, Montagem] => [3.25 + i * 0.2, { ...PRONTO, complementos: PRONTO.complementos.slice(0, i + 1) }]),
 ];
-const FIM = 6;
+const FIM = 3.6;
 /* Carregadas durante a cortina, para nada aparecer atrasado no meio da queda. */
 const FOTOS = ['copo-vidro-escuro', 'copo-tradicional', 'copo-casa', 'monte-tradicional', 'jorro-tradicional', 'jorro-ninho', 'foto-superficie', ...new Set(empilhar(PRONTO.complementos).pecas.map((x) => x.img))];
 
@@ -71,8 +71,8 @@ function Palco({ reduz }: { reduz: boolean }) {
       </h1>
 
       <div className="absolute inset-x-0 bottom-[6svh] z-10 [--f:min(1svh,.5vw)] max-md:[--f:1.25vw] mx-auto h-[74svh] w-[min(70vw,900px)] max-md:bottom-[24svh] max-md:h-[56svh] max-md:w-full">
-        <Copo montagem={montagem} claro parado={pular} tempo={ENCHE} folga={0.52} className="absolute inset-0" />
-        {fim && FARELOS.map(([img, x, w, giro], i) => <Farelo key={img} img={img} x={x} w={w} giro={giro} atraso={i * 0.13} parado={reduz || pular} />)}
+        <Copo montagem={montagem} claro parado={pular} tempo={ENCHE} rapido folga={0.52} className="absolute inset-0" />
+        {fim && FARELOS.map(([img, x, w, giro], i) => <Farelo key={img} img={img} x={x} w={w} giro={giro} atraso={i * 0.08} parado={reduz || pular} />)}
       </div>
 
       <div className="absolute inset-x-margem bottom-9 z-20 flex items-end justify-between gap-6 max-md:bottom-6 max-md:block">
@@ -103,9 +103,9 @@ function Palco({ reduz }: { reduz: boolean }) {
 /** Um farelo: sai da boca do copo, quica na mesa e rola até parar. */
 function Farelo({ img, x, w, giro, atraso, parado }: { img: string; x: number; w: number; giro: number; atraso: number; parado: boolean }) {
   return (
-    <motion.div className={`absolute bottom-0 left-1/2 ${Math.abs(x) > 28 ? 'md:max-[1240px]:hidden' : ''}`} style={{ width: `calc(${w * 1.2} * var(--f))`, marginLeft: `calc(${-w * 0.6} * var(--f))` }} initial={parado ? false : { transform: `translateX(calc(${x * 0.35} * var(--f))) rotate(${-giro}deg)` }} animate={{ transform: `translateX(calc(${x} * var(--f))) rotate(0deg)` }} transition={{ delay: atraso, duration: 1.15, ease: [0.2, 0.6, 0.4, 1] }}>
+    <motion.div className={`absolute bottom-0 left-1/2 ${Math.abs(x) > 28 ? 'md:max-[1240px]:hidden' : ''}`} style={{ width: `calc(${w * 1.2} * var(--f))`, marginLeft: `calc(${-w * 0.6} * var(--f))` }} initial={parado ? false : { transform: `translateX(calc(${x * 0.35} * var(--f))) rotate(${-giro}deg)` }} animate={{ transform: `translateX(calc(${x} * var(--f))) rotate(0deg)` }} transition={{ delay: atraso, duration: 0.9, ease: [0.2, 0.6, 0.4, 1] }}>
       <motion.img src={`/img/${img}.webp`} alt="" className="h-auto w-full drop-shadow-[0_3px_2px_rgb(31_10_22/.3)]" initial={parado ? false : { transform: 'translateY(-58svh)', opacity: 0 }} animate={{ transform: ['translateY(-58svh)', 'translateY(0svh)', 'translateY(-5svh)', 'translateY(0svh)'], opacity: 1 }}
-        transition={{ delay: atraso, duration: parado ? 0 : 1, times: [0, 0.55, 0.76, 1], ease: ['easeIn', 'easeOut', 'easeIn'], opacity: { delay: atraso, duration: 0.05 } }} />
+        transition={{ delay: atraso, duration: parado ? 0 : 0.8, times: [0, 0.55, 0.76, 1], ease: ['easeIn', 'easeOut', 'easeIn'], opacity: { delay: atraso, duration: 0.05 } }} />
     </motion.div>
   );
 }

@@ -57,30 +57,30 @@
   }
 
   /* ---------- Abertura ----------
-     Linha do tempo, em segundos: 0 marca, 1.15 cortina sobe, 1.55 frutas rolam, 2.95 viram letras,
-     3.75 as letras se tingem de tinta. O copo segue o roteiro de components/Abertura.tsx. */
+     Linha do tempo, em segundos: 0 marca, 0.8 cortina sobe, 0.95 frutas rolam, 2.05 viram letras,
+     2.6 as letras se tingem de tinta; pronto em menos de 5. O copo segue o roteiro de components/Abertura.tsx. */
   .letreiro {
     font-size: min(31.5vw, 62svh); line-height: 0.74; font-stretch: 82.5%; letter-spacing: -0.035em; white-space: nowrap; display: flex; justify-content: center;
   }
   /* as frutas se encostam antes de virar letra */
-  .casa-letra { position: relative; display: block; padding: 0.02em 0.018em 0; animation: junta 0.75s both 2.6s; }
+  .casa-letra { position: relative; display: block; padding: 0.02em 0.018em 0; animation: junta 0.55s both 1.8s; }
   .corre { background-repeat: repeat-y; animation: corre 0.55s linear infinite; }
   /* cada letra mostra o seu pedaço da mesma foto; a tinta sobe por cima */
   .letra {
     display: block; color: transparent; background: linear-gradient(var(--color-tinta), var(--color-tinta)) 0 100% / 100% 0% no-repeat, url(/img/foto-frutas.webp) calc(var(--i) * 25%) 50% / 560% auto;
     -webkit-background-clip: text; background-clip: text; transform-origin: 50% 60%;
-    animation: brota 0.6s both calc(2.95s + var(--i) * 55ms), tinge 0.7s var(--ease-meio) both calc(3.75s + var(--i) * 60ms);
+    animation: brota 0.45s both calc(2.05s + var(--i) * 40ms), tinge 0.5s var(--ease-meio) both calc(2.6s + var(--i) * 40ms);
   }
-  .fruta { position: absolute; top: 50%; left: 50%; width: 0.58em; height: 0.58em; margin: -0.29em 0 0 -0.29em; animation: 0.95s linear both var(--t); }
-  .fruta img { width: 100%; height: 100%; object-fit: contain; animation: estoura 0.32s ease-in both calc(2.86s + var(--i) * 55ms); }
+  .fruta { position: absolute; top: 50%; left: 50%; width: 0.58em; height: 0.58em; margin: -0.29em 0 0 -0.29em; animation: 0.75s linear both var(--t); }
+  .fruta img { width: 100%; height: 100%; object-fit: contain; animation: estoura 0.25s ease-in both calc(1.98s + var(--i) * 40ms); }
   .vem-esq { animation-name: rola-esq; animation-timing-function: cubic-bezier(0.2, 0.75, 0.35, 1); }
   .vem-dir { animation-name: rola-dir; animation-timing-function: cubic-bezier(0.2, 0.75, 0.35, 1); }
   .vem-alto { animation-name: despenca; }
-  .cortina { animation: abre 0.85s var(--ease-meio) both 1.15s; pointer-events: none; }
-  .marca { animation: marca-sai 0.3s ease-in both 1.05s; }
-  .marca img { animation: marca-copo 0.7s both; }
-  .marca-letra { animation: sobe 0.5s var(--ease-saida) both calc(0.22s + var(--i) * 45ms); }
-  .chega { animation: chega 0.6s var(--ease-saida) both calc(2s + var(--a, 0s)); }
+  .cortina { animation: abre 0.65s var(--ease-meio) both 0.8s; pointer-events: none; }
+  .marca { animation: marca-sai 0.2s ease-in both 0.74s; }
+  .marca img { animation: marca-copo 0.5s both; }
+  .marca-letra { animation: sobe 0.35s var(--ease-saida) both calc(0.12s + var(--i) * 30ms); }
+  .chega { animation: chega 0.6s var(--ease-saida) both calc(1.2s + var(--a, 0s)); }
 
   .sem-entrada .cortina { display: none; }
   .sem-entrada .fruta { display: none; }
@@ -91,6 +91,9 @@
   @media (max-width: 900px) {
     .letreiro { font-size: 42vw; font-stretch: 58%; line-height: 0.76; letter-spacing: -0.03em; }
   }
+
+  /* No celular a foto fica embaixo e o céu dela se funde com o fundo do cartão. */
+  @media (max-width: 900px) { .convite-foto { mask-image: linear-gradient(transparent, #000 34%); } }
 
   /* ---------- Faixas corridas ---------- */
   .esteira { display: flex; width: max-content; animation: esteira var(--tempo, 40s) linear infinite; }

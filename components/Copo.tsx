@@ -22,10 +22,12 @@ interface Props {
   claro?: boolean;
   /** segundos para encher */
   tempo?: number;
+  /** as peças vêm mais juntas e podem começar antes de o fio acabar */
+  rapido?: boolean;
 }
 
 /** O copo visto de frente, montado como na bancada: o açaí enche, as peças caem soltas e a calda vai por cima. */
-export function Copo({ montagem, className = '', folga = 0.72, parado = false, claro = false, tempo = 1.05 }: Props) {
+export function Copo({ montagem, className = '', folga = 0.72, parado = false, claro = false, tempo = 1.05, rapido = false }: Props) {
   const { tamanho, base, recheio, complementos } = montagem;
   const area = useRef<HTMLDivElement>(null);
   const [corpo, animar] = useAnimate<HTMLDivElement>();
@@ -68,12 +70,12 @@ export function Copo({ montagem, className = '', folga = 0.72, parado = false, c
             <div ref={corpo} className="absolute inset-0 origin-bottom">
               <AnimatePresence>
                 {base && !reduz && <Jorro key={base} tipo={base} U={U} alto={alto} largura={0.19} x={recheio.length ? 0.055 : 0} dura={tempo + 0.15} />}
-                {recheio.map((r, i) => !complementos.length && !reduz && <Jorro key={r} tipo={JORRO[r]!} U={U} alto={alto} largura={0.15} x={-0.1 - i * 0.05} atraso={0.22} dura={tempo + 0.1} />)}
+                {recheio.map((r, i) => (rapido || !complementos.length) && !reduz && <Jorro key={r} tipo={JORRO[r]!} U={U} alto={alto} largura={0.15} x={-0.1 - i * 0.05} atraso={0.12} dura={tempo + 0.1} />)}
               </AnimatePresence>
               <img src={`/img/copo-vidro${claro ? '-escuro' : ''}.webp`} alt="" className="absolute inset-0 size-full" />
               <AnimatePresence>{base && <Morrinho key={base} base={base} espera={reduz ? 0 : tempo + 0.05} cheio={!pecas.length} />}</AnimatePresence>
               <div className="absolute left-1/2 isolate" style={{ top: ARO * U }}>
-                <AnimatePresence>{pecas.map((p, i) => <Solta key={p.chave} p={p} i={i} U={U} alto={alto} reduz={reduz} />)}</AnimatePresence>
+                <AnimatePresence>{pecas.map((p, i) => <Solta key={p.chave} p={p} i={i} U={U} alto={alto} rapido={rapido} reduz={reduz} />)}</AnimatePresence>
               </div>
               <AnimatePresence>{base && <Enche key={base} base={base} recheio={recheio} U={U} tempo={tempo} reduz={reduz} />}</AnimatePresence>
               <AnimatePresence>{calda && <Calda key={calda} id={calda} U={U} topo={topo} alto={alto} reduz={reduz} />}</AnimatePresence>
@@ -141,7 +143,7 @@ function Enche({ base, recheio, U, tempo, reduz }: { base: BaseId; recheio: read
 }
 
 /** Uma peça solta: cai girando, bate e assenta torta. Se a pilha muda, ela escorrega para o novo lugar. */
-function Solta({ p, i, U, alto, reduz }: { p: Peca; i: number; U: number; alto: number; reduz: boolean }) {
+function Solta({ p, i, U, alto, rapido, reduz }: { p: Peca; i: number; U: number; alto: number; rapido: boolean; reduz: boolean }) {
   const [queda] = useState(() => {
     const lado = p.vez % 2 ? 1 : -1, longe = `translate(${(p.x * 0.35 * U + lado * 0.05 * U).toFixed(1)}px, ${(-alto - p.vez * 0.12 * U).toFixed(1)}px) rotate(${lado * (130 + p.vez * 35)}deg)`;
     return reduz ? null : [longe, 'translate(0px, 0px) rotate(0deg)', `translate(0px, ${(-0.035 * U).toFixed(1)}px) rotate(${lado * -7}deg)`, 'translate(0px, 0px) rotate(0deg)'];
@@ -151,7 +153,7 @@ function Solta({ p, i, U, alto, reduz }: { p: Peca; i: number; U: number; alto: 
     <motion.div className="absolute top-0 left-0" style={{ width: p.w * U, height: p.h * U, zIndex: i + (p.frente ? 100 : 0) }}
       initial={{ transform: lugar }} animate={{ transform: lugar }} exit={{ opacity: 0, transition: { duration: 0.18, ease: SAIDA } }}
       transition={reduz ? { duration: 0 } : { type: 'spring', duration: 0.45, bounce: 0.2 }}>
-      <motion.div className="size-full" initial={queda ? { transform: queda[0]! } : false} animate={queda ? { transform: queda } : {}} transition={{ delay: p.vez * 0.055, duration: 0.66, times: [0, 0.68, 0.84, 1], ease: [[...PESO], 'easeOut', 'easeIn'] }}>
+      <motion.div className="size-full" initial={queda ? { transform: queda[0]! } : false} animate={queda ? { transform: queda } : {}} transition={{ delay: p.vez * (rapido ? 0.028 : 0.055), duration: rapido ? 0.55 : 0.66, times: [0, 0.68, 0.84, 1], ease: [[...PESO], 'easeOut', 'easeIn'] }}>
         <img src={`/img/${p.img}.webp`} alt="" draggable={false} className="size-full max-w-none drop-shadow-[0_3px_3px_rgb(31_10_22/.45)] select-none" style={{ transform: `rotate(${p.giro.toFixed(1)}deg) scaleX(${p.espelho ? -1 : 1})` }} />
       </motion.div>
     </motion.div>

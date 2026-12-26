@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
-const LINKS = [['/#favoritos', 'Favoritos'], ['/#tamanhos', 'Tamanhos'], ['/#casa', 'A casa'], ['/#duvidas', 'Dúvidas']] as const;
+const LINKS = [['/#favoritos', 'Favoritos'], ['/#tamanhos', 'Tamanhos'], ['/#caminho', 'Do pé ao copo'], ['/#casa', 'A casa'], ['/#duvidas', 'Dúvidas']] as const;
 
 /** `montador`: na página de montar não há botão para ela mesma. */
 export function Topo({ montador = false }: { montador?: boolean }) {
@@ -30,7 +30,7 @@ export function Topo({ montador = false }: { montador?: boolean }) {
         </button>
         <AnimatePresence>
           {aberto && (
-            <motion.nav id="menu" aria-label="Principal" className="foco-claro absolute top-[calc(100%+14px)] right-0 w-[min(20rem,calc(100vw-2*var(--spacing-margem)))] origin-top-right rounded-painel bg-tinta p-7 text-white"
+            <motion.nav id="menu" aria-label="Principal" className="foco-claro absolute top-[calc(100%+14px)] right-0 w-[min(20rem,calc(100vw-2*var(--spacing-margem)))] origin-top-right rounded-painel bg-tinta2 p-7 text-white"
               initial={{ opacity: 0, transform: 'scale(0.92)' }} animate={{ opacity: 1, transform: 'scale(1)' }} exit={{ opacity: 0, transform: 'scale(0.96)', transition: { duration: 0.12 } }} transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}>
               {[...LINKS, ['/monte', 'Monte o seu'] as const].map(([href, t]) => (
                 <Link key={href} href={href} onClick={() => setAberto(false)} className="block py-2 font-titulo text-[1.75rem] leading-none font-black uppercase transition-colors duration-150 hover:text-white/60">{t}</Link>
