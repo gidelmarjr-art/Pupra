@@ -13,7 +13,7 @@ const mod = (v: number) => ((v % N) + N) % N;
 /** Distância com sinal até o centro, dando a volta pelo lado mais curto. */
 const volta = (v: number) => mod(v + N / 2) - N / 2;
 
-/** Carrossel em arco: o copo do centro solta os seus ingredientes. */
+/** Carrossel em arco, sempre do tamanho da tela: o copo do centro solta os seus ingredientes. */
 export function Favoritos() {
   const [alvo, setAlvo] = useState(0); // cresce sem limite; o índice é alvo mod N
   const pos = useMotionValue(0);
@@ -41,7 +41,7 @@ export function Favoritos() {
   const arrastou = useRef(false);
 
   return (
-    <section id="favoritos" aria-labelledby="t-favoritos" data-fundo="escuro" className="escuro relative flex min-h-[max(100svh,770px)] flex-col overflow-x-clip bg-tinta pt-27 pb-10 text-white max-md:pt-25">
+    <section id="favoritos" aria-labelledby="t-favoritos" data-fundo="escuro" className="escuro relative flex min-h-[max(100svh,600px)] flex-col overflow-x-clip bg-tinta pt-[clamp(80px,12svh,108px)] pb-[clamp(20px,4.4svh,40px)] text-white max-md:min-h-[max(100svh,700px)] max-md:pt-25">
       <h2 id="t-favoritos" className="relative z-20 mx-auto px-margem text-center text-[clamp(1.75rem,1.3rem+1.8vw,3rem)]">Os favoritos da casa</h2>
 
       <motion.div
@@ -113,7 +113,7 @@ function Item({ f, i, pos, passo, visto, ativo, aoClicar }: { f: Favorito; i: nu
   const visibility = useTransform(pos, (p) => (Math.abs(volta(i - p)) > 2.6 ? 'hidden' : 'visible'));
 
   return (
-    <motion.div className="absolute bottom-[3%] left-1/2 w-[min(19vw,30svh)] origin-bottom max-md:w-[min(46vw,24svh)]" style={{ transform, zIndex, visibility }} onClick={aoClicar}>
+    <motion.div className="absolute bottom-[3%] left-1/2 w-[min(19vw,30svh,calc((100svh-340px)/1.9))] min-w-34 origin-bottom max-md:w-[min(46vw,24svh)]" style={{ transform, zIndex, visibility }} onClick={aoClicar}>
       <motion.div className="relative origin-bottom" initial={{ opacity: 0, transform: 'translateY(30%) scale(0.7)' }} animate={visto ? { opacity: 1, transform: 'translateY(0%) scale(1)' } : {}} transition={{ type: 'spring', duration: 0.8, bounce: 0.25, delay: Math.abs(volta(i)) * 0.08 }}>
         <div className="absolute inset-x-[4%] -bottom-[2%] h-[7%] rounded-[50%] bg-black/60 blur-md" />
         <AnimatePresence>
